@@ -1,0 +1,1878 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <title>Aryavart Astrology — Complete North Indian Parashari Jyotish Platform</title>
+
+  <!-- Google Fonts: Cinzel (Serif), Inter (Sans), Noto Sans Devanagari -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@500;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <!-- Pure Client-Side UPI QR Code Generator -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+  <!-- Custom Tailwind Vedic Theme Configuration -->
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            serif: ['Cinzel', 'Georgia', 'serif'],
+            devanagari: ['"Noto Sans Devanagari"', 'sans-serif']
+          },
+          colors: {
+            parchment: { 50: '#FFFDF7', 100: '#FEF7E6', 200: '#FDECC8' },
+            saffron: { 500: '#F97316', 600: '#EA580C', 700: '#C2410C' },
+            vermilion: { 600: '#DC2626', 700: '#B91C1C' },
+            gold: { 300: '#FDE047', 400: '#FACC15', 500: '#D4AF37', 600: '#B48811' },
+            cosmic: { 800: '#161B38', 900: '#0E1228', 950: '#070A16' }
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- External Stylesheet -->
+  <link rel="stylesheet" href="./styles.css" />
+  <!-- Critical fallback styles so backdrop opacity & typography stay clean even before styles.css loads -->
+  <style>
+    #narayan-sacred-backdrop { opacity: 0.14; }
+    .dark #narayan-sacred-backdrop { opacity: 0.22; }
+    .sacred-bg-light { background-color: #FFFDF7; }
+    .dark .sacred-bg-light { background-color: #070A16; }
+  </style>
+</head>
+
+<body class="sacred-bg-light text-slate-800 dark:text-slate-100 font-sans min-h-screen antialiased selection:bg-saffron-500/20 selection:text-saffron-700 dark:selection:text-gold-300 relative overflow-x-hidden">
+
+  <!-- Sacred Lord Narayan Background Layer -->
+  <div id="narayan-sacred-backdrop" aria-hidden="true" class="no-print pointer-events-none fixed inset-0 z-0 overflow-hidden flex items-center justify-center opacity-[0.14] dark:opacity-[0.22]">
+    <svg viewBox="0 0 1200 900" class="w-full h-full max-w-[1440px] object-cover select-none" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <radialGradient id="vaikunthaAura" cx="50%" cy="46%" r="50%">
+          <stop offset="0%" stop-color="#FDE047" stop-opacity="0.72"/>
+          <stop offset="35%" stop-color="#EA580C" stop-opacity="0.34"/>
+          <stop offset="70%" stop-color="#6366F1" stop-opacity="0.16"/>
+          <stop offset="100%" stop-color="#070A16" stop-opacity="0"/>
+        </radialGradient>
+        <linearGradient id="divineGold" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#FEF08A"/><stop offset="50%" stop-color="#D4AF37"/><stop offset="100%" stop-color="#B45309"/>
+        </linearGradient>
+        <linearGradient id="narayanNeela" x1="50%" y1="0%" x2="50%" y2="100%">
+          <stop offset="0%" stop-color="#38BDF8"/><stop offset="55%" stop-color="#1D4ED8"/><stop offset="100%" stop-color="#1E1B4B"/>
+        </linearGradient>
+        <linearGradient id="pitambaraSilk" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#FDE047"/><stop offset="50%" stop-color="#F59E0B"/><stop offset="100%" stop-color="#C2410C"/>
+        </linearGradient>
+        <linearGradient id="padmaLotus" x1="50%" y1="0%" x2="50%" y2="100%">
+          <stop offset="0%" stop-color="#FBCFE8"/><stop offset="55%" stop-color="#F472B6"/><stop offset="100%" stop-color="#BE185D"/>
+        </linearGradient>
+      </defs>
+      <circle cx="600" cy="410" r="430" fill="url(#vaikunthaAura)" class="animate-aura"/>
+      <g class="animate-spin-rev-slow" style="transform-origin: 600px 380px;" stroke="url(#divineGold)" stroke-opacity="0.7">
+        <circle cx="600" cy="380" r="345" stroke-width="1.6" stroke-dasharray="6 6"/>
+        <circle cx="600" cy="380" r="315" stroke-width="1.2"/>
+        <circle cx="600" cy="380" r="265" stroke-width="1" stroke-dasharray="3 9"/>
+      </g>
+      <g class="animate-float-gentle">
+        <path d="M568 274 L578 198 L600 172 L622 198 L632 274 Z" fill="url(#divineGold)" stroke="#92400E" stroke-width="2"/>
+        <path d="M566 276 C564 326, 580 348, 600 350 C620 348, 636 326, 634 276 Z" fill="url(#narayanNeela)" stroke="url(#divineGold)" stroke-width="2"/>
+        <path d="M542 368 C552 350, 578 348, 600 348 C622 348, 648 350, 658 368 L674 475 L526 475 Z" fill="url(#narayanNeela)" stroke="url(#divineGold)" stroke-width="2"/>
+        <path d="M524 472 L676 472 C725 516, 738 566, 696 588 L504 588 C462 566, 475 516, 524 472 Z" fill="url(#pitambaraSilk)" stroke="#92400E" stroke-width="2.2"/>
+        <ellipse cx="600" cy="645" rx="195" ry="18" fill="url(#padmaLotus)" opacity="0.65"/>
+      </g>
+    </svg>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toast-container" class="no-print fixed bottom-5 right-5 z-[100] flex flex-col gap-2 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
+
+  <!-- Consultation Booking & Direct UPI Modal -->
+  <div id="consult-modal" class="no-print hidden fixed inset-0 z-[90] flex items-center justify-center p-3 sm:p-4 bg-black/70 backdrop-blur-sm overflow-y-auto" role="dialog" aria-modal="true">
+    <div class="relative w-full max-w-lg my-auto rounded-3xl bg-parchment-50 dark:bg-cosmic-900 border-2 border-amber-300/80 dark:border-gold-500/40 shadow-2xl p-5 sm:p-6 space-y-4">
+      <button type="button" onclick="closeConsultModal()" aria-label="Close booking dialog" class="absolute top-4 right-4 w-9 h-9 rounded-xl flex items-center justify-center bg-amber-100/80 dark:bg-cosmic-800 text-slate-700 dark:text-slate-200 hover:bg-saffron-600 hover:text-white transition">✕</button>
+      <div>
+        <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-100 dark:bg-emerald-500/20 text-emerald-700 dark:text-emerald-300 text-[11px] font-bold">Direct Verified Acharya Consultation</span>
+        <h3 id="consult-modal-title" class="font-serif text-xl font-bold text-slate-900 dark:text-white mt-2">Book Consultation</h3>
+        <p id="consult-modal-sub" class="text-xs text-slate-600 dark:text-slate-300 mt-1"></p>
+      </div>
+      <div class="grid grid-cols-2 gap-2 text-[11px] font-bold">
+        <div id="step-pill-1" class="px-3 py-1.5 rounded-xl bg-saffron-600 text-white text-center">1. Session Details</div>
+        <div id="step-pill-2" class="px-3 py-1.5 rounded-xl bg-amber-100 dark:bg-cosmic-800 text-slate-600 dark:text-slate-300 text-center">2. Direct UPI Payment</div>
+      </div>
+
+      <form id="consult-step-1" onsubmit="goToPaymentStep(event)" class="space-y-3">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <input id="consult-user-name" type="text" required placeholder="Your Full Name *" class="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-cosmic-950 border border-amber-300/80 dark:border-gold-500/30 text-sm" />
+          <input id="consult-user-phone" type="tel" required placeholder="Your Phone / WhatsApp *" class="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-cosmic-950 border border-amber-300/80 dark:border-gold-500/30 text-sm" />
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <select id="consult-mode" onchange="updateConsultPricePreview()" class="w-full px-3 py-2.5 rounded-xl bg-white dark:bg-cosmic-950 border border-amber-300/80 dark:border-gold-500/30 text-sm">
+            <option value="Live Website Chat">Live Website Chat</option>
+            <option value="Direct Phone Call">Direct Phone Call</option>
+            <option value="WhatsApp Call/Chat">WhatsApp Call / Chat</option>
+          </select>
+          <select id="consult-duration" onchange="updateConsultPricePreview()" class="w-full px-3 py-2.5 rounded-xl bg-white dark:bg-cosmic-950 border border-amber-300/80 dark:border-gold-500/30 text-sm">
+            <option value="5">5 Minutes</option>
+            <option value="10">10 Minutes</option>
+            <option value="15" selected>15 Minutes</option>
+            <option value="30">30 Minutes</option>
+          </select>
+        </div>
+        <textarea id="consult-question" rows="2" required placeholder="Your Question / Birth Summary..." class="w-full px-3.5 py-2 rounded-xl bg-white dark:bg-cosmic-950 border border-amber-300/80 dark:border-gold-500/30 text-sm"></textarea>
+        <p id="consult-kundali-attach-note" class="text-[11px] text-emerald-700 dark:text-emerald-300 font-medium"></p>
+        <div class="p-3.5 rounded-2xl bg-amber-100/75 dark:bg-cosmic-950 border border-amber-300/70 flex items-center justify-between">
+          <div>
+            <div class="text-[11px] font-semibold text-slate-600 dark:text-slate-400">Total Dakshina</div>
+            <div id="consult-price-breakdown" class="text-xs text-slate-500">15 mins × ₹15/min</div>
+          </div>
+          <div id="consult-total-amount" class="font-serif text-2xl font-extrabold text-saffron-700 dark:text-gold-300">₹225</div>
+        </div>
+        <button type="submit" class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-saffron-600 via-amber-600 to-vermilion-600 text-white font-bold text-sm shadow-lg">Proceed to Direct UPI Payment →</button>
+      </form>
+
+      <div id="consult-step-2" class="hidden space-y-4">
+        <div class="rounded-2xl bg-white dark:bg-cosmic-950 border-2 border-amber-300/80 p-4 text-center space-y-3">
+          <div class="flex items-center justify-between text-xs font-bold">
+            <span>Pay Directly to Acharya</span>
+            <span id="pay-amount-badge" class="px-2.5 py-1 rounded-lg bg-emerald-100 text-emerald-700 font-extrabold">₹225</span>
+          </div>
+          <div class="flex justify-center">
+            <div id="upi-qr-box" class="p-3 rounded-2xl bg-white border-2 border-amber-200 inline-flex items-center justify-center min-w-[168px] min-h-[168px]"></div>
+          </div>
+          <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-amber-50 dark:bg-cosmic-900 border border-amber-200 text-xs font-mono font-bold text-saffron-700 dark:text-gold-300">
+            <span id="pay-upi-id-text">Verified Merchant UPI</span>
+            <button type="button" onclick="copyTextValue(getPlatformUpiId(), 'UPI ID copied!')" class="font-sans text-[11px] underline">Copy</button>
+          </div>
+          <div class="flex flex-wrap justify-center gap-2">
+            <a id="pay-upi-deep-link" href="#" onclick="handleUpiLaunch('UPI App')" class="px-4 py-2 rounded-xl bg-indigo-600 text-white text-xs font-bold">Open UPI App</a>
+            <a id="pay-upi-gpay-link" href="#" onclick="handleUpiLaunch('GPay')" class="px-3 py-2 rounded-xl border border-amber-300 text-xs font-bold">GPay</a>
+            <a id="pay-upi-phonepe-link" href="#" onclick="handleUpiLaunch('PhonePe')" class="px-3 py-2 rounded-xl border border-amber-300 text-xs font-bold">PhonePe</a>
+            <a id="pay-upi-paytm-link" href="#" onclick="handleUpiLaunch('Paytm')" class="px-3 py-2 rounded-xl border border-amber-300 text-xs font-bold">Paytm</a>
+            <a id="pay-razorpay-link" href="#" target="_blank" rel="noopener noreferrer" class="hidden px-4 py-2 rounded-xl bg-sky-600 text-white text-xs font-bold">Razorpay</a>
+          </div>
+          <p class="text-[11px] text-amber-800 dark:text-amber-300 bg-amber-50 dark:bg-cosmic-900/90 border border-amber-200/80 rounded-xl px-3 py-2">
+            🔒 <strong>UPI Safety:</strong> Verify payee name in your UPI app before paying. Never enter your UPI PIN to receive money.
+          </p>
+        </div>
+        <form onsubmit="confirmPaymentAndStart(event)" class="space-y-3">
+          <input id="consult-utr" type="text" required minlength="6" maxlength="24" pattern="[A-Za-z0-9 ]{6,24}" placeholder="Enter UPI UTR / Transaction ID *" class="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-cosmic-950 border border-amber-300/80 text-sm font-mono" />
+          <div class="flex gap-2">
+            <button type="button" onclick="backToDetailsStep()" class="px-4 py-3 rounded-xl border border-amber-300 text-xs font-bold">← Back</button>
+            <button type="submit" class="flex-1 py-3 rounded-xl bg-emerald-600 text-white font-bold text-sm shadow-lg">Confirm Payment &amp; Start Session</button>
+          </div>
+        </form>
+      </div>
+
+      <div id="consult-step-3" class="hidden space-y-4 text-center py-2">
+        <h4 class="font-serif text-xl font-bold text-slate-900 dark:text-white">Booking Confirmed!</h4>
+        <p id="consult-success-meta" class="text-xs text-slate-600 dark:text-slate-300"></p>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <button type="button" onclick="openCallInfoModal(event)" class="px-4 py-3 rounded-2xl bg-saffron-600 text-white text-sm font-bold">📞 View Call Number</button>
+          <button type="button" id="unlock-wa-link" onclick="openWhatsAppDirect(event)" class="px-4 py-3 rounded-2xl bg-emerald-600 text-white text-sm font-bold">Open WhatsApp</button>
+        </div>
+        <button type="button" onclick="openClientChatFromBooking()" class="w-full py-2.5 rounded-xl border border-amber-300 text-xs font-bold text-saffron-700 dark:text-gold-300">Open Live Chat Window →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Client Chat Modal -->
+  <div id="client-chat-modal" class="no-print hidden fixed inset-0 z-[95] flex items-end sm:items-center justify-center sm:p-4 bg-black/65 backdrop-blur-sm">
+    <div class="w-full sm:max-w-xl h-[90vh] sm:h-[80vh] rounded-t-3xl sm:rounded-3xl bg-parchment-50 dark:bg-cosmic-900 border-2 border-amber-300/80 shadow-2xl flex flex-col overflow-hidden">
+      <div class="px-4 py-3.5 bg-gradient-to-r from-[#6D1808] via-[#9A2A0C] to-[#7C2D12] text-white flex items-center justify-between gap-3">
+        <div class="flex items-center gap-3 min-w-0">
+          <div id="chat-astro-avatar" class="w-10 h-10 rounded-xl bg-gold-400 text-cosmic-950 font-serif font-extrabold flex items-center justify-center">J</div>
+          <div>
+            <div id="chat-astro-name" class="font-serif font-bold text-sm truncate">Acharya Jatin Saini</div>
+            <div class="text-[11px] text-amber-200">Live Sync • <span id="chat-timer-display" class="font-mono font-bold text-gold-300">15:00</span></div>
+          </div>
+        </div>
+        <div class="flex items-center gap-1.5">
+          <button type="button" onclick="openCallInfoModal(event)" class="w-9 h-9 rounded-xl bg-white/15 hover:bg-white/25 flex items-center justify-center">📞</button>
+          <button type="button" id="chat-header-wa-btn" onclick="openWhatsAppDirect(event)" class="w-9 h-9 rounded-xl bg-emerald-500/80 flex items-center justify-center text-xs font-bold">WA</button>
+          <button type="button" onclick="closeClientChatWindow()" class="w-9 h-9 rounded-xl bg-white/15 hover:bg-rose-600 font-bold">✕</button>
+        </div>
+      </div>
+      <div id="client-chat-status-strip" class="px-4 py-2 bg-amber-100/80 dark:bg-cosmic-950 flex items-center justify-between text-[11px] font-semibold">
+        <span id="client-chat-booking-ref">Session #...</span>
+        <span id="client-chat-payment-badge" class="px-2 py-0.5 rounded-full bg-amber-200 text-saffron-700 font-bold">UTR Submitted</span>
+      </div>
+      <div class="px-4 py-1.5 bg-indigo-50/90 dark:bg-cosmic-900 border-b border-amber-200/70 dark:border-gold-500/20 flex items-center justify-between gap-2 text-[10px] font-semibold text-indigo-800 dark:text-indigo-200">
+        <span>🔒 Website chats stay for 7 days &amp; auto-delete automatically.</span>
+        <span id="client-chat-expiry-badge" class="font-mono font-bold text-saffron-700 dark:text-gold-300 shrink-0">7d retention</span>
+      </div>
+      <div id="client-chat-messages" class="flex-1 overflow-y-auto p-4 space-y-3 bg-parchment-100/50 dark:bg-cosmic-950/60"></div>
+      <form onsubmit="sendClientChatMessage(event)" class="p-3 bg-white dark:bg-cosmic-900 border-t border-amber-200 flex items-center gap-2">
+        <input id="client-chat-input" type="text" required maxlength="600" autocomplete="off" placeholder="Type your message to Acharya..." class="flex-1 px-4 py-2.5 rounded-2xl bg-parchment-50 dark:bg-cosmic-950 border border-amber-300 text-sm" />
+        <button type="submit" class="px-4 py-2.5 rounded-2xl bg-saffron-600 text-white font-bold text-sm">Send</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Call Info Popup Modal (Shows Number on User Click + Hindi Prompt + Cross Button) -->
+  <div id="call-info-modal" onclick="if(event.target === this) closeCallInfoModal()" class="no-print hidden fixed inset-0 z-[98] flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm" role="dialog" aria-modal="true">
+    <div class="relative w-full max-w-sm rounded-3xl bg-parchment-50 dark:bg-cosmic-900 border-2 border-amber-300/85 shadow-2xl p-6 text-center space-y-4 animate-section-enter">
+      <button type="button" onclick="closeCallInfoModal()" aria-label="Close call popup" class="absolute top-3.5 right-3.5 w-9 h-9 rounded-xl bg-amber-100 dark:bg-cosmic-800 hover:bg-rose-600 hover:text-white font-bold transition">✕</button>
+      <div class="w-14 h-14 mx-auto rounded-2xl bg-gradient-to-br from-saffron-500 to-vermilion-600 text-white flex items-center justify-center text-2xl shadow-lg">📞</div>
+      <h3 class="font-devanagari text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white">कॉल करने के लिए इस नंबर पर डायल करें</h3>
+      <div class="p-4 rounded-2xl bg-white dark:bg-cosmic-950 border-2 border-amber-300">
+        <div id="call-popup-number" class="font-mono text-2xl font-extrabold tracking-wider text-saffron-700 dark:text-gold-300 select-all">+91 ••••••1336</div>
+      </div>
+      <div class="flex gap-2">
+        <button type="button" onclick="copyTextValue(getPlatformPhone().display, 'Phone number copied!')" class="flex-1 py-2.5 rounded-xl bg-saffron-600 text-white text-xs font-bold">Copy Number</button>
+        <button type="button" onclick="closeCallInfoModal(); switchMainTab('chat');" class="flex-1 py-2.5 rounded-xl border border-amber-300 text-xs font-bold text-saffron-700 dark:text-gold-300">Live Chat</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Smart Birth Details (DOB) Gate Modal for New Visitors -->
+  <div id="dob-gate-modal" onclick="if(event.target === this) closeDobGateModal()" class="no-print hidden fixed inset-0 z-[96] flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm overflow-y-auto" role="dialog" aria-modal="true" aria-labelledby="dob-gate-title">
+    <div class="relative w-full max-w-md my-auto rounded-3xl bg-parchment-50 dark:bg-cosmic-900 border-2 border-amber-300/85 dark:border-gold-500/45 shadow-2xl p-6 space-y-4 animate-section-enter">
+      <button type="button" onclick="closeDobGateModal()" aria-label="Close birth details dialog" class="absolute top-3.5 right-3.5 w-9 h-9 rounded-xl bg-amber-100 dark:bg-cosmic-800 hover:bg-rose-600 hover:text-white font-bold transition">✕</button>
+      <div>
+        <span class="px-2.5 py-0.5 rounded-full bg-amber-100 dark:bg-gold-500/15 text-saffron-700 dark:text-gold-300 text-[10px] font-bold uppercase tracking-wider">Personalized Vedic Calculation</span>
+        <h3 id="dob-gate-title" class="font-serif text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white mt-1.5">Enter Your Birth Details</h3>
+        <p class="text-xs text-slate-600 dark:text-slate-300 mt-1">Enter your Name, DOB, Birth Time &amp; Place to calculate a fresh chart for your visit.</p>
+      </div>
+      <form onsubmit="handleDobGateSubmit(event)" class="space-y-3">
+        <input id="g-name" type="text" required placeholder="Your Full Name *" class="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-cosmic-950 border border-amber-300/80 dark:border-gold-500/30 text-sm" />
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <input id="g-date" type="date" required class="w-full px-3 py-2.5 rounded-xl bg-white dark:bg-cosmic-950 border border-amber-300/80 dark:border-gold-500/30 text-sm" />
+          <div class="grid grid-cols-3 gap-1">
+            <select id="g-hour" required onchange="sync12HourTime('g')" aria-label="Birth Hour" class="time-hour-select px-2 py-2.5 rounded-xl bg-white dark:bg-cosmic-950 border border-amber-300/80 dark:border-gold-500/30 text-xs font-semibold"></select>
+            <select id="g-min" required onchange="sync12HourTime('g')" aria-label="Birth Minute" class="time-min-select px-2 py-2.5 rounded-xl bg-white dark:bg-cosmic-950 border border-amber-300/80 dark:border-gold-500/30 text-xs font-semibold"></select>
+            <select id="g-ampm" required onchange="sync12HourTime('g')" aria-label="AM or PM" class="px-2 py-2.5 rounded-xl bg-amber-50 dark:bg-cosmic-900 border border-amber-300/80 dark:border-gold-500/30 text-xs font-extrabold text-saffron-700 dark:text-gold-300">
+              <option value="AM">AM</option>
+              <option value="PM">PM</option>
+            </select>
+          </div>
+          <input id="g-time" type="hidden" value="" />
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div class="sm:col-span-2 relative city-autocomplete-wrap">
+            <input id="g-city" type="text" required placeholder="Type any city, town or village..." oninput="handleCityInput('g')" onkeydown="onCityKeydown(event, 'g')" autocomplete="off" class="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-cosmic-950 border border-amber-300/80 dark:border-gold-500/30 text-sm" />
+            <div id="g-city-dropdown" class="city-dropdown hidden absolute left-0 right-0 top-full mt-1 z-[110] max-h-56 overflow-y-auto rounded-2xl bg-white dark:bg-cosmic-900 border-2 border-amber-300 dark:border-gold-500/40 shadow-2xl divide-y divide-amber-100 dark:divide-gold-500/15"></div>
+            <p id="g-city-status" class="text-[10px] text-slate-500 dark:text-slate-400 mt-1">Search any Indian or world city.</p>
+            <input id="g-lat" type="hidden" value="" />
+            <input id="g-lon" type="hidden" value="" />
+            <input id="g-tz" type="hidden" value="5.5" />
+          </div>
+          <select id="g-gender" class="w-full px-3 py-2.5 rounded-xl bg-white dark:bg-cosmic-950 border border-amber-300/80 dark:border-gold-500/30 text-sm self-start">
+            <option value="Male">Male</option>
+            <option value="Female">Female</option>
+            <option value="Other">Other</option>
+          </select>
+        </div>
+        <button id="dob-gate-submit-btn" type="submit" class="w-full py-3 rounded-2xl bg-gradient-to-r from-saffron-600 via-amber-600 to-vermilion-600 text-white font-bold text-sm shadow-lg">Generate My Kundali →</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Optional Private User Account Modal (Sign In / Create Account / Profile) -->
+  <div id="user-auth-modal" onclick="if(event.target === this) closeUserAuthModal()" class="no-print hidden fixed inset-0 z-[97] flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm overflow-y-auto" role="dialog" aria-modal="true" aria-labelledby="user-auth-title">
+    <div class="relative w-full max-w-md my-auto rounded-3xl bg-parchment-50 dark:bg-cosmic-900 border-2 border-amber-300/85 dark:border-gold-500/45 shadow-2xl p-6 space-y-4 animate-section-enter">
+      <button type="button" onclick="closeUserAuthModal()" aria-label="Close account dialog" class="absolute top-3.5 right-3.5 w-9 h-9 rounded-xl bg-amber-100 dark:bg-cosmic-800 hover:bg-rose-600 hover:text-white font-bold transition">✕</button>
+
+      <!-- Logged-Out View: Sign In / Create Account -->
+      <div id="auth-guest-view" class="space-y-4">
+        <div>
+          <span class="px-2.5 py-0.5 rounded-full bg-indigo-100 dark:bg-indigo-500/20 text-indigo-700 dark:text-indigo-300 text-[10px] font-bold uppercase tracking-wider">Private Member Account (Optional)</span>
+          <h3 id="user-auth-title" class="font-serif text-xl font-extrabold text-slate-900 dark:text-white mt-1.5">Your Private Vedic Account</h3>
+          <p class="text-xs text-slate-600 dark:text-slate-300 mt-1">Create a free account to keep your private chat history locked to your login. You can also chat directly as a private guest.</p>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2 p-1 rounded-2xl bg-amber-100/80 dark:bg-cosmic-950 border border-amber-200 dark:border-gold-500/20">
+          <button type="button" id="auth-tab-login" onclick="switchUserAuthTab('login')" class="py-2 rounded-xl text-xs font-bold bg-saffron-600 text-white shadow">Sign In</button>
+          <button type="button" id="auth-tab-signup" onclick="switchUserAuthTab('signup')" class="py-2 rounded-xl text-xs font-bold text-slate-700 dark:text-slate-200">Create Account</button>
+        </div>
+
+        <form id="user-login-form" onsubmit="handleUserLogin(event)" class="space-y-3">
+          <input id="auth-login-id" type="text" required autocomplete="username" placeholder="Email or Mobile Number *" class="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-cosmic-950 border border-amber-300/80 dark:border-gold-500/30 text-sm" />
+          <input id="auth-login-pass" type="password" required autocomplete="current-password" minlength="6" placeholder="Password *" class="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-cosmic-950 border border-amber-300/80 dark:border-gold-500/30 text-sm" />
+          <button type="submit" class="w-full py-3 rounded-2xl bg-gradient-to-r from-saffron-600 via-amber-600 to-vermilion-600 text-white font-bold text-sm shadow-lg">Sign In to Private Account</button>
+        </form>
+
+        <form id="user-signup-form" onsubmit="handleUserSignup(event)" class="hidden space-y-3">
+          <input id="auth-signup-name" type="text" required autocomplete="name" maxlength="60" placeholder="Your Name *" class="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-cosmic-950 border border-amber-300/80 dark:border-gold-500/30 text-sm" />
+          <input id="auth-signup-id" type="text" required autocomplete="username" maxlength="80" placeholder="Email or Mobile Number *" class="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-cosmic-950 border border-amber-300/80 dark:border-gold-500/30 text-sm" />
+          <input id="auth-signup-pass" type="password" required autocomplete="new-password" minlength="6" maxlength="64" placeholder="Create Password (min 6 characters) *" class="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-cosmic-950 border border-amber-300/80 dark:border-gold-500/30 text-sm" />
+          <button type="submit" class="w-full py-3 rounded-2xl bg-gradient-to-r from-indigo-600 to-violet-600 text-white font-bold text-sm shadow-lg">Create Free Account →</button>
+        </form>
+      </div>
+
+      <!-- Logged-In View: Account Summary & Sign Out -->
+      <div id="auth-member-view" class="hidden space-y-4 text-center py-2">
+        <div id="auth-member-avatar" class="w-16 h-16 mx-auto rounded-2xl bg-gradient-to-br from-saffron-500 to-vermilion-600 text-white font-serif text-2xl font-extrabold flex items-center justify-center shadow-lg">U</div>
+        <div>
+          <h3 id="auth-member-name" class="font-serif text-xl font-extrabold text-slate-900 dark:text-white">Member</h3>
+          <p id="auth-member-identifier" class="text-xs text-slate-500 dark:text-slate-400 mt-0.5"></p>
+          <span class="inline-flex items-center gap-1 mt-2 px-3 py-1 rounded-full bg-emerald-100 dark:bg-emerald-500/20 text-emerald-700 dark:text-emerald-300 text-[11px] font-bold">🔒 Private Account Active</span>
+        </div>
+        <div class="p-3.5 rounded-2xl bg-white dark:bg-cosmic-950 border border-amber-200 dark:border-gold-500/25 text-xs text-slate-600 dark:text-slate-300 text-left space-y-1">
+          <div>• Your live chats with Acharya are strictly private to this account.</div>
+          <div>• Signing out hides your chat window immediately for shared-device privacy.</div>
+          <div>• Website chat history auto-deletes after 7 days.</div>
+        </div>
+        <div class="grid grid-cols-2 gap-2">
+          <button type="button" onclick="closeUserAuthModal(); switchMainTab('chat');" class="py-2.5 rounded-xl bg-saffron-600 text-white text-xs font-bold shadow">Open My Chat</button>
+          <button type="button" onclick="handleUserLogout()" class="py-2.5 rounded-xl border border-rose-300 text-rose-700 dark:text-rose-300 text-xs font-bold hover:bg-rose-50 dark:hover:bg-rose-500/10 transition">Sign Out</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sacred Top Invocation Ribbon -->
+  <div id="sacred-top-ribbon" class="no-print relative z-40 bg-gradient-to-r from-[#5C1206] via-[#8F240A] to-[#5C1206] dark:from-[#080C1E] dark:via-[#1B1642] dark:to-[#080C1E] text-amber-100 border-b border-gold-400/45 shadow-md">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2 flex flex-wrap items-center justify-between gap-2 text-[11px] sm:text-xs">
+      <div class="hidden md:flex items-center gap-2 text-amber-200/95 font-medium">
+        <span class="px-2 py-0.5 rounded-full bg-gold-500/15 border border-gold-400/35 text-gold-300 font-bold text-[10px]">LIVE DRIK PANCHANG</span>
+        <span id="top-ribbon-panchang" class="truncate max-w-[260px]">Shubhamastu • Sidereal Lahiri</span>
+      </div>
+      <div class="font-devanagari font-bold tracking-wide text-gold-300 text-xs sm:text-sm mx-auto md:mx-0">
+        ॥ ॐ नमो भगवते वासुदेवाय ॥ • ॥ श्री गणेशाय नमः ॥
+      </div>
+      <div class="hidden lg:flex items-center gap-3 text-[11px] font-semibold">
+        <button type="button" onclick="switchMainTab('astrologers')" class="text-gold-300 hover:text-white underline">Consult Acharya →</button>
+      </div>
+    </div>
+    <div class="temple-toran-border opacity-75"></div>
+  </div>
+
+  <!-- Sticky Header & Navigation -->
+  <header id="main-header" class="no-print sticky top-0 z-50 backdrop-blur-xl bg-parchment-50/95 dark:bg-cosmic-950/95 border-b-2 border-amber-300/70 dark:border-gold-500/30 shadow-md">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 gap-3">
+        <button type="button" onclick="switchMainTab('home')" class="flex items-center gap-2.5 text-left shrink-0">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-saffron-500 to-vermilion-600 text-white flex items-center justify-center font-serif font-extrabold shadow-lg">ॐ</div>
+          <div>
+            <div class="font-serif font-extrabold text-sm sm:text-lg sacred-gold-shimmer leading-tight" data-i18n="brandName">ARYAVART ASTROLOGY</div>
+            <div class="text-[10px] font-semibold text-saffron-700 dark:text-amber-300 uppercase tracking-wider" data-i18n="brandSub">North Indian Parashari Jyotish</div>
+          </div>
+        </button>
+
+        <nav aria-label="Primary navigation" class="hidden xl:flex items-center gap-1">
+          <button type="button" data-nav-tab="home" onclick="switchMainTab('home')" class="nav-tab-btn px-2.5 py-2 rounded-xl text-xs font-bold" data-i18n="navHome">Home</button>
+          <button type="button" data-nav-tab="kundali" onclick="switchMainTab('kundali')" class="nav-tab-btn px-2.5 py-2 rounded-xl text-xs font-bold" data-i18n="navKundali">Kundali</button>
+          <button type="button" data-nav-tab="varga" onclick="switchMainTab('varga')" class="nav-tab-btn px-2.5 py-2 rounded-xl text-xs font-bold" data-i18n="navVarga">16 Vargas</button>
+          <button type="button" data-nav-tab="prediction" onclick="switchMainTab('prediction')" class="nav-tab-btn px-2.5 py-2 rounded-xl text-xs font-bold" data-i18n="navPrediction">Dasha</button>
+          <button type="button" data-nav-tab="gochar" onclick="switchMainTab('gochar')" class="nav-tab-btn px-2.5 py-2 rounded-xl text-xs font-bold" data-i18n="navGochar">Gochar</button>
+          <button type="button" data-nav-tab="milan" onclick="switchMainTab('milan')" class="nav-tab-btn px-2.5 py-2 rounded-xl text-xs font-bold" data-i18n="navMilan">Milan</button>
+          <button type="button" data-nav-tab="panchang" onclick="switchMainTab('panchang')" class="nav-tab-btn px-2.5 py-2 rounded-xl text-xs font-bold" data-i18n="navPanchang">Panchang</button>
+          <button type="button" data-nav-tab="rashifal" onclick="switchMainTab('rashifal')" class="nav-tab-btn px-2.5 py-2 rounded-xl text-xs font-bold" data-i18n="navRashifal">Rashifal</button>
+          <button type="button" data-nav-tab="astrologers" onclick="switchMainTab('astrologers')" class="nav-tab-btn px-2.5 py-2 rounded-xl text-xs font-bold" data-i18n="navAstrologers">Consult</button>
+          <button type="button" data-nav-tab="chat" onclick="switchMainTab('chat')" class="nav-tab-btn px-2.5 py-2 rounded-xl text-xs font-bold" data-i18n="navChat">Live Chat</button>
+        </nav>
+
+        <div class="flex items-center gap-1.5 shrink-0">
+          <button type="button" id="nav-auth-btn" onclick="openUserAuthModal()" class="px-2.5 sm:px-3 py-2 rounded-xl border border-indigo-300/80 dark:border-indigo-500/40 bg-indigo-50/80 dark:bg-indigo-500/15 text-xs font-bold text-indigo-700 dark:text-indigo-200 hover:bg-indigo-600 hover:text-white transition truncate max-w-[120px]">Sign In</button>
+          <button type="button" id="lang-toggle-btn" onclick="toggleLanguage()" class="px-2.5 py-2 rounded-xl border border-amber-300 text-xs font-bold text-saffron-700 dark:text-gold-300"><span id="lang-label">हिं / EN</span></button>
+          <button type="button" id="theme-toggle-btn" onclick="toggleTheme()" aria-label="Toggle dark mode" class="w-10 h-10 rounded-xl border border-amber-300 flex items-center justify-center text-amber-700 dark:text-gold-300">🌓</button>
+          <button type="button" id="mobile-menu-btn" aria-expanded="false" onclick="toggleMobileMenu()" class="xl:hidden px-3 h-10 rounded-xl border-2 border-saffron-500/60 bg-amber-50 dark:bg-cosmic-900 text-saffron-700 dark:text-gold-300 font-bold text-xs">
+            <span id="mobile-menu-label">☰ Menu</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div id="mobile-nav-menu" class="hidden xl:hidden border-t border-amber-300 bg-parchment-50 dark:bg-cosmic-950 px-4 py-4 shadow-2xl">
+      <div class="grid grid-cols-2 sm:grid-cols-3 gap-2">
+        <button type="button" data-nav-tab="home" onclick="switchMainTab('home')" class="nav-tab-btn px-3 py-2.5 rounded-xl text-left text-xs font-bold">Home</button>
+        <button type="button" data-nav-tab="kundali" onclick="switchMainTab('kundali')" class="nav-tab-btn px-3 py-2.5 rounded-xl text-left text-xs font-bold">Kundali</button>
+        <button type="button" data-nav-tab="varga" onclick="switchMainTab('varga')" class="nav-tab-btn px-3 py-2.5 rounded-xl text-left text-xs font-bold">16 Vargas</button>
+        <button type="button" data-nav-tab="prediction" onclick="switchMainTab('prediction')" class="nav-tab-btn px-3 py-2.5 rounded-xl text-left text-xs font-bold">Dasha</button>
+        <button type="button" data-nav-tab="gochar" onclick="switchMainTab('gochar')" class="nav-tab-btn px-3 py-2.5 rounded-xl text-left text-xs font-bold">Gochar</button>
+        <button type="button" data-nav-tab="milan" onclick="switchMainTab('milan')" class="nav-tab-btn px-3 py-2.5 rounded-xl text-left text-xs font-bold">Milan</button>
+        <button type="button" data-nav-tab="panchang" onclick="switchMainTab('panchang')" class="nav-tab-btn px-3 py-2.5 rounded-xl text-left text-xs font-bold">Panchang</button>
+        <button type="button" data-nav-tab="rashifal" onclick="switchMainTab('rashifal')" class="nav-tab-btn px-3 py-2.5 rounded-xl text-left text-xs font-bold">Rashifal</button>
+        <button type="button" data-nav-tab="astrologers" onclick="switchMainTab('astrologers')" class="nav-tab-btn px-3 py-2.5 rounded-xl text-left text-xs font-bold">Consult</button>
+        <button type="button" data-nav-tab="chat" onclick="switchMainTab('chat')" class="nav-tab-btn col-span-2 sm:col-span-1 px-3 py-2.5 rounded-xl text-left text-xs font-bold">Live Chat</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content Container -->
+  <main class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+    <!-- SECTION 1: HOME -->
+    <section id="section-home" class="main-section animate-section-enter space-y-8">
+      <div class="rounded-3xl bg-gradient-to-br from-amber-50/92 via-parchment-50/90 to-orange-50/90 dark:from-cosmic-900/90 dark:to-cosmic-950/90 border-2 border-amber-300/75 dark:border-gold-500/35 shadow-2xl p-6 sm:p-8 lg:p-10">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div class="lg:col-span-5 space-y-4">
+            <div id="site-hero-badge" class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/85 dark:bg-cosmic-950/80 border border-amber-300 text-xs font-bold text-saffron-700 dark:text-gold-300" data-i18n="siderealBadge">Lahiri Sidereal Engine • North Indian Jyotish</div>
+            <h1 id="site-hero-title" class="font-serif text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white leading-tight" data-i18n="heroTitle">Discover Your Sacred Vedic Blueprint</h1>
+            <p id="site-hero-desc" class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed" data-i18n="heroDesc">Enter your birth details to unlock authentic North Indian Diamond Kundali charts, Navamsa (D9), 120-year Vimshottari Dasha, 36-Guna Milan, Live Chat &amp; Direct UPI Consultations with Acharya Jatin Saini.</p>
+            <div class="grid grid-cols-3 gap-3 pt-1">
+              <div class="p-3 rounded-2xl bg-white/90 dark:bg-cosmic-950/75 border border-amber-300/70 dark:border-gold-500/25 shadow-sm">
+                <div class="font-serif font-extrabold text-lg text-saffron-700 dark:text-gold-300">D1–D60</div>
+                <div class="text-[11px] font-medium text-slate-600 dark:text-slate-400">16 Varga Charts</div>
+              </div>
+              <div class="p-3 rounded-2xl bg-white/90 dark:bg-cosmic-950/75 border border-amber-300/70 dark:border-gold-500/25 shadow-sm">
+                <div class="font-serif font-extrabold text-lg text-saffron-700 dark:text-gold-300">120 Yr</div>
+                <div class="text-[11px] font-medium text-slate-600 dark:text-slate-400">Vimshottari Dasha</div>
+              </div>
+              <div class="p-3 rounded-2xl bg-white/90 dark:bg-cosmic-950/75 border border-amber-300/70 dark:border-gold-500/25 shadow-sm">
+                <div class="font-serif font-extrabold text-lg text-saffron-700 dark:text-gold-300">36 Guna</div>
+                <div class="text-[11px] font-medium text-slate-600 dark:text-slate-400">Ashtakoota Milan</div>
+              </div>
+            </div>
+          </div>
+
+          <div id="birth-entry-card" class="lg:col-span-7 rounded-3xl bg-white/95 dark:bg-cosmic-950/90 border-2 border-amber-300/80 shadow-xl p-5 sm:p-7">
+            <div class="flex items-center justify-between mb-4">
+              <h2 class="font-serif text-lg sm:text-xl font-bold text-slate-900 dark:text-white" data-i18n="formHeading">Generate Free Janam Kundali</h2>
+            </div>
+            <form id="kundali-form" onsubmit="handleGenerateKundali(event)" class="space-y-4">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <input id="b-name" type="text" required value="" placeholder="Full Name *" class="sm:col-span-2 w-full px-4 py-2.5 rounded-xl bg-parchment-50 dark:bg-cosmic-900 border border-amber-300 text-sm" />
+                <input id="b-date" type="date" required value="" class="w-full px-3.5 py-2.5 rounded-xl bg-parchment-50 dark:bg-cosmic-900 border border-amber-300 text-sm" />
+                <div>
+                  <div class="grid grid-cols-3 gap-1.5">
+                    <select id="b-hour" required onchange="sync12HourTime('b')" aria-label="Birth Hour" class="time-hour-select px-2 py-2.5 rounded-xl bg-parchment-50 dark:bg-cosmic-900 border border-amber-300 text-sm font-semibold"></select>
+                    <select id="b-min" required onchange="sync12HourTime('b')" aria-label="Birth Minute" class="time-min-select px-2 py-2.5 rounded-xl bg-parchment-50 dark:bg-cosmic-900 border border-amber-300 text-sm font-semibold"></select>
+                    <select id="b-ampm" required onchange="sync12HourTime('b')" aria-label="AM or PM" class="px-2 py-2.5 rounded-xl bg-amber-100/80 dark:bg-cosmic-800 border border-amber-300 text-sm font-extrabold text-saffron-700 dark:text-gold-300">
+                      <option value="AM">AM</option>
+                      <option value="PM">PM</option>
+                    </select>
+                  </div>
+                  <input id="b-time" type="hidden" value="" />
+                </div>
+                <div class="relative city-autocomplete-wrap">
+                  <div class="flex gap-1.5">
+                    <input id="b-city" type="text" required value="" placeholder="Type any city, town or village..." oninput="handleCityInput('b')" onkeydown="onCityKeydown(event, 'b')" autocomplete="off" class="w-full px-3.5 py-2.5 rounded-xl bg-parchment-50 dark:bg-cosmic-900 border border-amber-300 text-sm focus:ring-2 focus:ring-saffron-500 focus:outline-none" />
+                    <button type="button" onclick="resolveCustomCityCoords('b', false)" title="Search live coordinates" class="px-3 py-2 rounded-xl bg-amber-100 dark:bg-cosmic-800 text-saffron-700 dark:text-gold-300 text-xs font-bold shrink-0 hover:bg-amber-200 transition">Locate</button>
+                  </div>
+                  <div id="b-city-dropdown" class="city-dropdown hidden absolute left-0 right-0 top-[46px] z-[70] max-h-60 overflow-y-auto rounded-2xl bg-white dark:bg-cosmic-900 border-2 border-amber-300 dark:border-gold-500/40 shadow-2xl divide-y divide-amber-100 dark:divide-gold-500/15"></div>
+                  <p id="b-city-status" class="text-[10px] text-slate-500 dark:text-slate-400 mt-1">Type 2+ letters to search all Indian &amp; world cities.</p>
+                </div>
+                <select id="b-gender" class="w-full px-3.5 py-2.5 rounded-xl bg-parchment-50 dark:bg-cosmic-900 border border-amber-300 text-sm self-start">
+                  <option value="Male">Male</option>
+                  <option value="Female">Female</option>
+                  <option value="Other">Other</option>
+                </select>
+              </div>
+              <div class="grid grid-cols-3 gap-3 text-xs">
+                <input id="b-lat" type="number" step="0.0001" value="" placeholder="Auto Lat" class="px-3 py-2 rounded-xl bg-amber-50/50 dark:bg-cosmic-900 border border-amber-200" />
+                <input id="b-lon" type="number" step="0.0001" value="" placeholder="Auto Lon" class="px-3 py-2 rounded-xl bg-amber-50/50 dark:bg-cosmic-900 border border-amber-200" />
+                <input id="b-tz" type="number" step="0.5" value="5.5" class="px-3 py-2 rounded-xl bg-amber-50/50 dark:bg-cosmic-900 border border-amber-200" />
+              </div>
+              <button type="submit" class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-saffron-600 via-amber-600 to-vermilion-600 text-white font-bold text-sm shadow-lg" data-i18n="generateBtn">Generate Complete Kundali Report</button>
+            </form>
+          </div>
+        </div>
+        <div class="mt-6 pt-4 border-t border-amber-300/60 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 text-xs sm:text-sm">
+          <div class="flex items-center gap-2">
+            <span class="px-2 py-0.5 rounded-lg bg-saffron-600 text-white font-bold text-[10px] uppercase tracking-wider shrink-0">Today's Panchang</span>
+            <span id="home-today-panchang-summary">Sidereal Lahiri • Abhijit Muhurat 11:54 AM – 12:41 PM</span>
+          </div>
+          <button type="button" onclick="switchMainTab('panchang')" class="font-bold text-saffron-700 dark:text-gold-300 hover:underline">Full Panchang →</button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <button type="button" onclick="switchMainTab('kundali')" class="vedic-ornate-card text-left rounded-3xl bg-white/95 dark:bg-cosmic-900 p-5 border border-amber-200 shadow"><div class="font-serif font-bold text-base">North Indian Kundali</div><p class="text-xs text-slate-600 dark:text-slate-300 mt-1">D1 &amp; D9 charts, Graha table, Yogas &amp; Dosha scan.</p></button>
+        <button type="button" onclick="switchMainTab('milan')" class="vedic-ornate-card text-left rounded-3xl bg-white/95 dark:bg-cosmic-900 p-5 border border-amber-200 shadow"><div class="font-serif font-bold text-base">36-Guna Ashtakoota Milan</div><p class="text-xs text-slate-600 dark:text-slate-300 mt-1">Traditional marriage compatibility score.</p></button>
+        <button type="button" onclick="switchMainTab('astrologers')" class="vedic-ornate-card text-left rounded-3xl bg-white/95 dark:bg-cosmic-900 p-5 border border-amber-200 shadow"><div class="font-serif font-bold text-base">Consult Acharya Live</div><p class="text-xs text-slate-600 dark:text-slate-300 mt-1">Direct UPI QR payment, Chat &amp; Call info popup.</p></button>
+      </div>
+    </section>
+
+    <!-- SECTION 2: KUNDALI -->
+    <section id="section-kundali" class="main-section hidden space-y-6">
+      <div class="chart-empty-gate max-w-xl mx-auto rounded-3xl bg-white/95 dark:bg-cosmic-900 border-2 border-amber-300 p-8 text-center space-y-4 shadow-lg">
+        <h2 class="font-serif text-2xl font-extrabold">Create Your Fresh Janam Kundali</h2>
+        <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300">Enter your Date of Birth, Birth Time &amp; Place to calculate your authentic North Indian Kundali.</p>
+        <button type="button" onclick="openDobGateModal('kundali')" class="px-6 py-3 rounded-2xl bg-saffron-600 text-white font-bold text-sm shadow">Enter Birth Details (DOB) →</button>
+      </div>
+      <div class="chart-report-body hidden space-y-6">
+      <div class="rounded-3xl bg-white/95 dark:bg-cosmic-900 border-2 border-amber-300 p-5 flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 id="report-native-name" class="font-serif text-2xl font-extrabold">Your Janam Kundali</h2>
+          <p id="report-birth-meta" class="text-xs text-slate-600 dark:text-slate-300"></p>
+          <span id="report-ayanamsa-tag" class="text-[11px] font-bold text-saffron-700 dark:text-gold-300"></span>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <button type="button" onclick="clearCurrentChart()" class="px-3.5 py-2 rounded-xl border border-rose-300 text-rose-700 dark:text-rose-300 text-xs font-bold">New Chart</button>
+          <button type="button" onclick="copyKundaliSummary()" class="px-3.5 py-2 rounded-xl border border-amber-300 text-xs font-bold">Copy Summary</button>
+          <button type="button" onclick="window.print()" class="px-4 py-2 rounded-xl bg-saffron-600 text-white text-xs font-bold">Print / PDF</button>
+        </div>
+      </div>
+      <div id="avakahada-grid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3"></div>
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div class="rounded-3xl bg-white/95 dark:bg-cosmic-900 border border-amber-300 p-5">
+          <div class="flex justify-between mb-2"><h3 class="font-serif font-bold">Lagna (D1)</h3><span id="d1-lagna-badge" class="text-xs font-bold text-saffron-700 dark:text-gold-300"></span></div>
+          <div id="chart-d1-container" class="w-full max-w-[400px] mx-auto aspect-square"></div>
+        </div>
+        <div class="rounded-3xl bg-white/95 dark:bg-cosmic-900 border border-amber-300 p-5">
+          <div class="flex justify-between mb-2"><h3 class="font-serif font-bold">Navamsa (D9)</h3><span id="d9-lagna-badge" class="text-xs font-bold text-indigo-700 dark:text-indigo-300"></span></div>
+          <div id="chart-d9-container" class="w-full max-w-[400px] mx-auto aspect-square"></div>
+        </div>
+      </div>
+      <div class="rounded-3xl bg-white/95 dark:bg-cosmic-900 border border-amber-300 p-5 overflow-x-auto">
+        <table class="w-full text-left text-xs sm:text-sm"><thead><tr class="border-b border-amber-200"><th class="py-2 px-2">Graha</th><th class="py-2 px-2">Rashi</th><th class="py-2 px-2">Deg</th><th class="py-2 px-2">House</th><th class="py-2 px-2">Nakshatra</th><th class="py-2 px-2">Dignity</th></tr></thead><tbody id="graha-table-body" class="divide-y divide-amber-100 dark:divide-gold-500/15"></tbody></table>
+      </div>
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div id="yogas-list" class="space-y-2.5 rounded-3xl bg-white/95 dark:bg-cosmic-900 border border-amber-300 p-5"></div>
+        <div id="doshas-list" class="space-y-2.5 rounded-3xl bg-white/95 dark:bg-cosmic-900 border border-amber-300 p-5"></div>
+      </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: 16 VARGAS -->
+    <section id="section-varga" class="main-section hidden space-y-6">
+      <div class="chart-empty-gate max-w-xl mx-auto rounded-3xl bg-white/95 dark:bg-cosmic-900 border-2 border-violet-300 p-8 text-center space-y-4 shadow-lg">
+        <h2 class="font-serif text-2xl font-extrabold">Unlock All 16 Varga Charts (D1–D60)</h2>
+        <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300">Enter your Date of Birth, Birth Time &amp; Place to calculate your divisional charts.</p>
+        <button type="button" onclick="openDobGateModal('varga')" class="px-6 py-3 rounded-2xl bg-violet-600 text-white font-bold text-sm shadow">Enter Birth Details (DOB) →</button>
+      </div>
+      <div class="chart-report-body hidden space-y-6">
+      <div class="rounded-3xl bg-white/95 dark:bg-cosmic-900 border-2 border-amber-300 p-5">
+        <h2 class="font-serif text-2xl font-extrabold">All 16 Divisional Charts (D1–D60)</h2>
+        <p id="varga-active-native" class="text-xs text-slate-600 dark:text-slate-300"></p>
+      </div>
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div class="lg:col-span-5 rounded-3xl bg-white/95 dark:bg-cosmic-900 border border-amber-300 p-5">
+          <div class="flex justify-between"><h3 id="focused-varga-title" class="font-serif font-bold">D1</h3><span id="focused-varga-tag" class="text-xs font-bold text-violet-600"></span></div>
+          <p id="focused-varga-desc" class="text-xs text-slate-600 dark:text-slate-300 my-2"></p>
+          <div id="focused-varga-svg" class="w-full max-w-[360px] mx-auto aspect-square"></div>
+        </div>
+        <div class="lg:col-span-7 rounded-3xl bg-white/95 dark:bg-cosmic-900 border border-amber-300 p-5">
+          <div id="varga-selector-grid" class="grid grid-cols-2 sm:grid-cols-4 gap-2"></div>
+        </div>
+      </div>
+      <div id="all-vargas-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: DASHA & PREDICTIONS -->
+    <section id="section-prediction" class="main-section hidden space-y-6">
+      <div class="chart-empty-gate max-w-xl mx-auto rounded-3xl bg-white/95 dark:bg-cosmic-900 border-2 border-amber-300 p-8 text-center space-y-4 shadow-lg">
+        <h2 class="font-serif text-2xl font-extrabold">Calculate Your 120-Year Vimshottari Dasha</h2>
+        <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300">Enter your Date of Birth, Birth Time &amp; Place to see your active Mahadasha, Antardasha &amp; life predictions.</p>
+        <button type="button" onclick="openDobGateModal('prediction')" class="px-6 py-3 rounded-2xl bg-saffron-600 text-white font-bold text-sm shadow">Enter Birth Details (DOB) →</button>
+      </div>
+      <div class="chart-report-body hidden space-y-6">
+      <div class="rounded-3xl bg-white/95 dark:bg-cosmic-900 border-2 border-amber-300 p-5">
+        <h2 class="font-serif text-2xl font-extrabold">Vimshottari Dasha &amp; Predictions</h2>
+        <p id="prediction-native-meta" class="text-xs text-slate-600 dark:text-slate-300"></p>
+      </div>
+      <div id="current-dasha-banner" class="rounded-3xl bg-amber-50 dark:bg-cosmic-900 border-2 border-saffron-500/40 p-5"></div>
+      <div class="rounded-3xl bg-white/95 dark:bg-cosmic-900 border border-amber-300 p-5 space-y-4">
+        <div class="flex flex-wrap gap-2">
+          <button type="button" onclick="selectLifePredTab('personality')" data-pred-tab="personality" class="pred-tab-btn px-3 py-2 rounded-xl text-xs font-bold">Personality</button>
+          <button type="button" onclick="selectLifePredTab('career')" data-pred-tab="career" class="pred-tab-btn px-3 py-2 rounded-xl text-xs font-bold">Career</button>
+          <button type="button" onclick="selectLifePredTab('marriage')" data-pred-tab="marriage" class="pred-tab-btn px-3 py-2 rounded-xl text-xs font-bold">Marriage</button>
+          <button type="button" onclick="selectLifePredTab('health')" data-pred-tab="health" class="pred-tab-btn px-3 py-2 rounded-xl text-xs font-bold">Health</button>
+          <button type="button" onclick="selectLifePredTab('remedies')" data-pred-tab="remedies" class="pred-tab-btn px-3 py-2 rounded-xl text-xs font-bold">Remedies</button>
+        </div>
+        <div id="life-pred-content" class="text-sm text-slate-700 dark:text-slate-200 leading-relaxed"></div>
+      </div>
+      <div class="rounded-3xl bg-white/95 dark:bg-cosmic-900 border border-amber-300 p-5 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h3 class="font-serif text-lg font-bold">120-Year Vimshottari Dasha (MD • AD • PD • SD • Pranadasha)</h3>
+          <span class="text-xs text-slate-500">Click any period to drill down across all 5 levels</span>
+        </div>
+        <div id="dasha-timeline-list" class="space-y-3"></div>
+      </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4B: GOCHAR (PLANETARY TRANSIT) -->
+    <section id="section-gochar" class="main-section hidden space-y-6">
+      <div class="rounded-3xl bg-white/95 dark:bg-cosmic-900 border-2 border-amber-300 p-5 space-y-4">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-saffron-700 dark:text-gold-300">Live Sidereal Transit (गोचर फल)</span>
+            <h2 class="font-serif text-2xl font-extrabold mt-0.5">Gochar (Planetary Transit)</h2>
+            <p id="gochar-meta-banner" class="text-xs text-slate-600 dark:text-slate-300 mt-1">Live Lahiri Sidereal transits across all 9 Grahas.</p>
+          </div>
+          <div class="flex flex-wrap items-end gap-2">
+            <div>
+              <label for="gch-date" class="block text-[11px] font-bold text-slate-600 dark:text-slate-300 mb-1">Transit Date</label>
+              <input id="gch-date" type="date" onchange="renderGocharSection()" class="px-3 py-2 rounded-xl bg-parchment-50 dark:bg-cosmic-950 border border-amber-300 text-xs sm:text-sm font-semibold" />
+            </div>
+            <div>
+              <label for="gch-hour" class="block text-[11px] font-bold text-slate-600 dark:text-slate-300 mb-1">Time (AM/PM)</label>
+              <div class="grid grid-cols-3 gap-1">
+                <select id="gch-hour" onchange="sync12HourTime('gch'); renderGocharSection();" aria-label="Transit Hour" class="time-hour-select px-2 py-2 rounded-xl bg-parchment-50 dark:bg-cosmic-950 border border-amber-300 text-xs font-semibold"></select>
+                <select id="gch-min" onchange="sync12HourTime('gch'); renderGocharSection();" aria-label="Transit Minute" class="time-min-select px-2 py-2 rounded-xl bg-parchment-50 dark:bg-cosmic-950 border border-amber-300 text-xs font-semibold"></select>
+                <select id="gch-ampm" onchange="sync12HourTime('gch'); renderGocharSection();" aria-label="Transit AM/PM" class="px-2 py-2 rounded-xl bg-amber-100/80 dark:bg-cosmic-800 border border-amber-300 text-xs font-extrabold text-saffron-700 dark:text-gold-300">
+                  <option value="AM">AM</option>
+                  <option value="PM">PM</option>
+                </select>
+              </div>
+              <input id="gch-time" type="hidden" value="" />
+            </div>
+            <button type="button" onclick="resetGocharNow(true)" class="px-3.5 py-2 rounded-xl bg-saffron-600 text-white text-xs font-bold">Now</button>
+          </div>
+        </div>
+        <div class="pt-3 border-t border-amber-200 flex flex-wrap items-center justify-between gap-3">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="text-xs font-bold">Reference:</span>
+            <button type="button" data-gochar-ref="moon" onclick="setGocharRefMode('moon')" class="gochar-ref-btn px-3 py-1.5 rounded-xl text-xs font-bold">Chandra Rashi</button>
+            <button type="button" data-gochar-ref="lagna" onclick="setGocharRefMode('lagna')" class="gochar-ref-btn px-3 py-1.5 rounded-xl text-xs font-bold">Natal Lagna</button>
+            <button type="button" data-gochar-ref="transit" onclick="setGocharRefMode('transit')" class="gochar-ref-btn px-3 py-1.5 rounded-xl text-xs font-bold">Live Transit Lagna</button>
+          </div>
+          <div id="gochar-manual-rashi-wrap" class="flex items-center gap-2">
+            <label for="gochar-rashi-select" class="text-xs font-bold">Moon Sign:</label>
+            <select id="gochar-rashi-select" onchange="setGocharManualRashi(this.value)" class="px-3 py-1.5 rounded-xl bg-parchment-50 dark:bg-cosmic-950 border border-amber-300 text-xs font-bold">
+              <option value="1">1. Mesha (Aries)</option>
+              <option value="2">2. Vrishabha (Taurus)</option>
+              <option value="3">3. Mithuna (Gemini)</option>
+              <option value="4">4. Karka (Cancer)</option>
+              <option value="5">5. Simha (Leo)</option>
+              <option value="6">6. Kanya (Virgo)</option>
+              <option value="7">7. Tula (Libra)</option>
+              <option value="8">8. Vrishchika (Scorpio)</option>
+              <option value="9">9. Dhanu (Sagittarius)</option>
+              <option value="10">10. Makara (Capricorn)</option>
+              <option value="11">11. Kumbha (Aquarius)</option>
+              <option value="12">12. Meena (Pisces)</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div id="gochar-highlights-grid" class="grid grid-cols-1 md:grid-cols-3 gap-4"></div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <div class="lg:col-span-5 rounded-3xl bg-white/95 dark:bg-cosmic-900 border border-amber-300 p-5">
+          <div class="flex items-center justify-between gap-2 mb-2">
+            <h3 class="font-serif font-bold">Gochar Kundali (Transit)</h3>
+            <span id="gochar-chart-badge" class="text-xs font-bold text-saffron-700 dark:text-gold-300"></span>
+          </div>
+          <div id="chart-gochar-container" class="w-full max-w-[380px] mx-auto aspect-square"></div>
+        </div>
+        <div class="lg:col-span-7 rounded-3xl bg-white/95 dark:bg-cosmic-900 border border-amber-300 p-5 overflow-x-auto">
+          <h3 class="font-serif font-bold mb-3">9-Graha Gochar Phal (Transit Effects)</h3>
+          <table class="w-full text-left text-xs sm:text-sm">
+            <thead>
+              <tr class="border-b border-amber-200 text-[10px] uppercase text-slate-500">
+                <th class="py-2 px-2">Graha</th><th class="py-2 px-2">Rashi</th><th class="py-2 px-2">Deg</th><th class="py-2 px-2">House</th><th class="py-2 px-2">Nakshatra</th><th class="py-2 px-2">Phal</th><th class="py-2 px-2">Focus</th>
+              </tr>
+            </thead>
+            <tbody id="gochar-table-body" class="divide-y divide-amber-100 dark:divide-gold-500/15"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 5: KUNDALI MILAN -->
+    <section id="section-milan" class="main-section hidden space-y-6">
+      <div class="rounded-3xl bg-white/95 dark:bg-cosmic-900 border-2 border-rose-300 p-5 space-y-4">
+        <h2 class="font-serif text-2xl font-extrabold">Ashtakoota 36-Guna Kundali Milan</h2>
+        <form id="milan-form" onsubmit="handleCalculateMilan(event)" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div class="space-y-2 p-4 rounded-2xl bg-sky-50/60 dark:bg-cosmic-950 border border-sky-200 dark:border-sky-500/25">
+            <div class="font-serif font-bold text-sm">Groom (Var)</div>
+            <input id="m-boy-name" type="text" required value="" placeholder="Groom Full Name *" class="w-full px-3 py-2 rounded-xl bg-white dark:bg-cosmic-900 border border-sky-200 dark:border-sky-500/30 text-sm" />
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              <input id="m-boy-date" type="date" required value="" class="px-3 py-2 rounded-xl bg-white dark:bg-cosmic-900 border border-sky-200 dark:border-sky-500/30 text-sm" />
+              <div class="grid grid-cols-3 gap-1">
+                <select id="m-boy-hour" required onchange="sync12HourTime('m-boy')" aria-label="Groom Hour" class="time-hour-select px-2 py-2 rounded-xl bg-white dark:bg-cosmic-900 border border-sky-200 dark:border-sky-500/30 text-xs font-semibold"></select>
+                <select id="m-boy-min" required onchange="sync12HourTime('m-boy')" aria-label="Groom Minute" class="time-min-select px-2 py-2 rounded-xl bg-white dark:bg-cosmic-900 border border-sky-200 dark:border-sky-500/30 text-xs font-semibold"></select>
+                <select id="m-boy-ampm" required onchange="sync12HourTime('m-boy')" aria-label="Groom AM/PM" class="px-2 py-2 rounded-xl bg-sky-100/80 dark:bg-cosmic-800 border border-sky-200 dark:border-sky-500/30 text-xs font-extrabold text-sky-800 dark:text-sky-300">
+                  <option value="AM">AM</option>
+                  <option value="PM">PM</option>
+                </select>
+              </div>
+              <input id="m-boy-time" type="hidden" value="" />
+            </div>
+          </div>
+          <div class="space-y-2 p-4 rounded-2xl bg-rose-50/60 dark:bg-cosmic-950 border border-rose-200 dark:border-rose-500/25">
+            <div class="font-serif font-bold text-sm">Bride (Vadhu)</div>
+            <input id="m-girl-name" type="text" required value="" placeholder="Bride Full Name *" class="w-full px-3 py-2 rounded-xl bg-white dark:bg-cosmic-900 border border-rose-200 dark:border-rose-500/30 text-sm" />
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              <input id="m-girl-date" type="date" required value="" class="px-3 py-2 rounded-xl bg-white dark:bg-cosmic-900 border border-rose-200 dark:border-rose-500/30 text-sm" />
+              <div class="grid grid-cols-3 gap-1">
+                <select id="m-girl-hour" required onchange="sync12HourTime('m-girl')" aria-label="Bride Hour" class="time-hour-select px-2 py-2 rounded-xl bg-white dark:bg-cosmic-900 border border-rose-200 dark:border-rose-500/30 text-xs font-semibold"></select>
+                <select id="m-girl-min" required onchange="sync12HourTime('m-girl')" aria-label="Bride Minute" class="time-min-select px-2 py-2 rounded-xl bg-white dark:bg-cosmic-900 border border-rose-200 dark:border-rose-500/30 text-xs font-semibold"></select>
+                <select id="m-girl-ampm" required onchange="sync12HourTime('m-girl')" aria-label="Bride AM/PM" class="px-2 py-2 rounded-xl bg-rose-100/80 dark:bg-cosmic-800 border border-rose-200 dark:border-rose-500/30 text-xs font-extrabold text-rose-800 dark:text-rose-300">
+                  <option value="AM">AM</option>
+                  <option value="PM">PM</option>
+                </select>
+              </div>
+              <input id="m-girl-time" type="hidden" value="" />
+            </div>
+          </div>
+          <button type="submit" class="sm:col-span-2 py-3 rounded-2xl bg-rose-600 text-white font-bold text-sm shadow">Calculate 36-Guna Score</button>
+        </form>
+      </div>
+      <div id="milan-result-container" class="grid grid-cols-1 lg:grid-cols-12 gap-6"></div>
+    </section>
+
+    <!-- SECTION 6: DRIK PANCHANG -->
+    <section id="section-panchang" class="main-section hidden space-y-6">
+      <div class="rounded-3xl bg-white/95 dark:bg-cosmic-900 border-2 border-emerald-300 p-5 flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 class="font-serif text-2xl font-extrabold">Live Drik Panchang &amp; Muhurat</h2>
+          <p class="text-xs text-slate-600 dark:text-slate-300">Tithi, Nakshatra, Abhijit Muhurat, Rahu Kaal &amp; Choghadiya.</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <input id="p-date" type="date" onchange="renderFullPanchang()" class="px-3 py-2 rounded-xl bg-parchment-50 dark:bg-cosmic-950 border border-emerald-300 dark:border-emerald-500/35 text-sm font-semibold" />
+          <button type="button" onclick="resetPanchangToday()" class="px-4 py-2 rounded-xl bg-emerald-600 text-white text-xs font-bold">Today</button>
+        </div>
+      </div>
+      <div id="panchang-cards-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
+      <div id="panchang-choghadiya-panel" class="rounded-3xl bg-white/95 dark:bg-cosmic-900 border border-amber-300 p-5"></div>
+    </section>
+
+    <!-- SECTION 7: RASHIFAL -->
+    <section id="section-rashifal" class="main-section hidden space-y-6">
+      <div class="rounded-3xl bg-white/95 dark:bg-cosmic-900 border-2 border-indigo-300 p-5">
+        <h2 class="font-serif text-2xl font-extrabold mb-3">Daily Vedic Rashifal</h2>
+        <div id="rashifal-selector" class="grid grid-cols-3 sm:grid-cols-6 gap-2"></div>
+      </div>
+      <div id="rashifal-detail-card" class="rounded-3xl bg-white/95 dark:bg-cosmic-900 border border-amber-300 p-6"></div>
+    </section>
+
+    <!-- SECTION 8: ASTROLOGERS -->
+    <section id="section-astrologers" class="main-section hidden space-y-6">
+      <div class="rounded-3xl bg-white/95 dark:bg-cosmic-900 border-2 border-amber-300 p-5 flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 class="font-serif text-2xl font-extrabold">Consult Vedic Astrologers</h2>
+          <p class="text-xs text-slate-600 dark:text-slate-300">Direct UPI payment, Live Chat, Call &amp; WhatsApp.</p>
+        </div>
+        <button type="button" onclick="switchMainTab('register')" class="px-3.5 py-2 rounded-xl border border-amber-300 text-xs font-bold text-saffron-700 dark:text-gold-300">+ Join as Acharya</button>
+      </div>
+      <div class="flex flex-wrap gap-2">
+        <button type="button" onclick="filterAstrologers('All')" data-astro-filter="All" class="astro-filter-btn px-3.5 py-2 rounded-xl text-xs font-bold">All</button>
+        <button type="button" onclick="filterAstrologers('Vedic')" data-astro-filter="Vedic" class="astro-filter-btn px-3.5 py-2 rounded-xl text-xs font-bold">Vedic</button>
+        <button type="button" onclick="filterAstrologers('Marriage')" data-astro-filter="Marriage" class="astro-filter-btn px-3.5 py-2 rounded-xl text-xs font-bold">Marriage</button>
+        <button type="button" onclick="filterAstrologers('Vastu')" data-astro-filter="Vastu" class="astro-filter-btn px-3.5 py-2 rounded-xl text-xs font-bold">Vastu</button>
+      </div>
+      <div id="astrologers-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+    </section>
+
+    <!-- SECTION 8B: MODERN PRIVATE LIVE CHAT PORTAL (CUSTOMER 1-ON-1 + OWNER LIVE INBOX) -->
+    <section id="section-chat" class="main-section hidden pb-4">
+      <div id="portal-chat-shell" class="max-w-5xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
+        <!-- Owner-Only Live Customer Conversations Sidebar (Strictly hidden from public visitors) -->
+        <aside id="portal-owner-sidebar" class="hidden lg:col-span-4 rounded-3xl bg-white/95 dark:bg-cosmic-900 border-2 border-saffron-500/60 shadow-xl flex flex-col h-[74vh] min-h-[480px] max-h-[680px] overflow-hidden">
+          <div class="px-4 py-3 bg-gradient-to-r from-[#5C1206] to-[#8F240A] text-white flex items-center justify-between gap-2 shrink-0">
+            <div>
+              <div class="font-serif font-bold text-sm">Acharya Live Inbox</div>
+              <div class="text-[10px] text-amber-200">Reply live from Website or @Jyotish07bot</div>
+            </div>
+            <span id="portal-owner-count" class="px-2 py-0.5 rounded-full bg-gold-400 text-cosmic-950 text-[10px] font-extrabold">0</span>
+          </div>
+          <div id="portal-owner-sessions-list" class="flex-1 overflow-y-auto p-3 space-y-2 bg-parchment-50/70 dark:bg-cosmic-950/60"></div>
+        </aside>
+
+        <!-- Main Live Chat Window (Full-width for customers, 8 cols when Owner inbox is active) -->
+        <div id="portal-chat-card" class="lg:col-span-12 rounded-3xl bg-white/95 dark:bg-cosmic-900 border-2 border-amber-300 dark:border-gold-500/35 shadow-2xl flex flex-col h-[74vh] min-h-[480px] max-h-[680px] overflow-hidden">
+          <!-- Top Bar -->
+          <div class="px-4 sm:px-5 py-3 bg-gradient-to-r from-[#6D1808] via-[#9A2A0C] to-[#7C2D12] dark:from-[#101532] dark:via-[#1E1A4A] dark:to-[#101532] text-white flex flex-wrap items-center justify-between gap-2 shrink-0">
+            <div class="flex items-center gap-3 min-w-0">
+              <div id="portal-astro-avatar" class="w-10 h-10 rounded-xl bg-gold-400 text-cosmic-950 font-serif font-extrabold flex items-center justify-center shrink-0 shadow">J</div>
+              <div class="min-w-0">
+                <div class="flex items-center gap-2">
+                  <span id="portal-astro-name" class="font-serif font-bold text-sm sm:text-base truncate">Acharya Jatin Saini</span>
+                  <span id="portal-astro-status" class="text-[11px] font-bold text-emerald-300 shrink-0">● Online</span>
+                </div>
+                <div id="portal-chat-sub" class="text-[11px] text-amber-200 truncate">Private 1-on-1 Live Chat • Only visible to you &amp; Acharya Jatin Saini</div>
+              </div>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <button type="button" id="portal-account-pill" onclick="openUserAuthModal()" class="px-3 py-1.5 rounded-xl bg-white/15 hover:bg-white/25 text-[11px] font-bold transition">👤 Sign In / Save</button>
+              <button type="button" onclick="resetPortalChatSession()" title="Start a fresh private chat window" class="px-2.5 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-[11px] font-bold transition">New Chat</button>
+              <button type="button" data-direct-call onclick="openCallInfoModal(event)" class="px-3 py-1.5 rounded-xl bg-gold-400 text-cosmic-950 hover:bg-gold-300 text-xs font-extrabold transition">📞 Call</button>
+            </div>
+          </div>
+
+          <!-- Privacy & 7-Day Auto-Delete Notice Bar -->
+          <div class="px-4 py-2 bg-amber-50 dark:bg-cosmic-950 border-b border-amber-200/80 dark:border-gold-500/20 flex flex-wrap items-center justify-between gap-2 text-[11px] font-semibold text-slate-600 dark:text-slate-300 shrink-0">
+            <span id="portal-privacy-status">🔒 Private Window — Hidden from other visitors. Auto-deletes after <strong>7 days</strong>.</span>
+            <span id="portal-chat-expiry-badge" class="px-2.5 py-0.5 rounded-full bg-amber-100 dark:bg-cosmic-800 text-saffron-700 dark:text-gold-300 font-bold text-[10px]">Private • 7-Day Auto-Delete</span>
+          </div>
+
+          <!-- Live Messages Feed -->
+          <div id="portal-chat-messages" class="flex-1 overflow-y-auto p-4 sm:p-5 space-y-3 bg-parchment-50/70 dark:bg-cosmic-950/60">
+            <div class="flex justify-start">
+              <div class="max-w-[85%] rounded-2xl rounded-bl-sm px-4 py-3 bg-white dark:bg-cosmic-800 border border-amber-200 dark:border-gold-500/25 shadow-sm">
+                <div class="text-[10px] font-bold text-saffron-700 dark:text-gold-300 mb-1">Acharya Jatin Saini • Live Support</div>
+                <div class="text-xs sm:text-sm text-slate-800 dark:text-slate-100">Namaste! Welcome to your private live chat window. Type your question below and press Enter or Send — no form or contact number needed.</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Quick Starter Chips (Always Ready) -->
+          <div id="portal-quick-chips" class="px-3 sm:px-4 py-2 flex gap-1.5 overflow-x-auto no-scrollbar border-t border-amber-200/80 dark:border-gold-500/20 bg-white/95 dark:bg-cosmic-900 shrink-0">
+            <button type="button" onclick="attachKundaliToChat()" class="px-3 py-1 rounded-full bg-indigo-50 dark:bg-indigo-500/15 border border-indigo-200 dark:border-indigo-500/30 text-indigo-700 dark:text-indigo-200 text-[11px] font-bold whitespace-nowrap hover:bg-indigo-100 transition">✦ Attach My Kundali</button>
+            <button type="button" onclick="insertPortalQuickMsg('Namaste Acharya Jatin Saini ji, mujhe apni Kundali ke baare mein puchna hai.')" class="px-3 py-1 rounded-full bg-amber-50 dark:bg-cosmic-800 border border-amber-200 dark:border-gold-500/25 text-[11px] font-semibold whitespace-nowrap hover:border-saffron-500 transition">Namaste • Kundali</button>
+            <button type="button" onclick="insertPortalQuickMsg('Mujhe career aur finance ke baare mein guidance chahiye.')" class="px-3 py-1 rounded-full bg-amber-50 dark:bg-cosmic-800 border border-amber-200 dark:border-gold-500/25 text-[11px] font-semibold whitespace-nowrap hover:border-saffron-500 transition">Career &amp; Finance</button>
+            <button type="button" onclick="insertPortalQuickMsg('Marriage / Kundali Milan ke baare mein baat karni hai.')" class="px-3 py-1 rounded-full bg-amber-50 dark:bg-cosmic-800 border border-amber-200 dark:border-gold-500/25 text-[11px] font-semibold whitespace-nowrap hover:border-saffron-500 transition">Marriage / Milan</button>
+            <button type="button" onclick="insertPortalQuickMsg('Dasha aur Gochar ke upay batayein.')" class="px-3 py-1 rounded-full bg-amber-50 dark:bg-cosmic-800 border border-amber-200 dark:border-gold-500/25 text-[11px] font-semibold whitespace-nowrap hover:border-saffron-500 transition">Dasha &amp; Upay</button>
+          </div>
+
+          <!-- Direct Message Typing Bar (Always Visible & Interactive — Works on Enter + Send) -->
+          <form id="portal-chat-form" onsubmit="sendPortalChatMessage(event)" class="p-3 sm:p-4 flex items-center gap-2 border-t-2 border-amber-200 dark:border-gold-500/25 bg-white dark:bg-cosmic-900 shrink-0">
+            <input id="portal-chat-input" type="text" required maxlength="800" autocomplete="off" onkeydown="if(event.key==='Enter' && !event.shiftKey){event.preventDefault();sendPortalChatMessage(event);}" placeholder="Type your message here and press Enter or Send..." class="flex-1 min-w-0 px-4 py-3 rounded-2xl bg-parchment-50 dark:bg-cosmic-950 border-2 border-amber-300 dark:border-gold-500/35 text-sm text-slate-900 dark:text-white placeholder:text-slate-400 focus:border-saffron-500 focus:outline-none" />
+            <button type="submit" id="portal-chat-send-btn" class="px-5 py-3 rounded-2xl bg-gradient-to-r from-saffron-600 to-vermilion-600 text-white font-bold text-sm shadow-lg hover:opacity-95 active:scale-95 transition shrink-0">Send →</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 9: ASTROLOGER REGISTRATION (SHAREABLE INVITE PAGE) -->
+    <section id="section-register" class="main-section hidden space-y-6">
+      <div class="max-w-2xl mx-auto rounded-3xl bg-white/95 dark:bg-cosmic-900 border-2 border-amber-300 dark:border-gold-500/35 shadow-xl p-6 sm:p-8 space-y-5">
+        <div>
+          <span class="px-3 py-1 rounded-full bg-amber-100 dark:bg-gold-500/15 text-saffron-700 dark:text-gold-300 text-[11px] font-bold uppercase tracking-wider">Join Aryavart Astrology</span>
+          <h2 class="font-serif text-2xl font-extrabold text-slate-900 dark:text-white mt-2">Astrologer Registration Form</h2>
+          <p class="text-xs text-slate-600 dark:text-slate-300 mt-1">Submit your profile for review by Acharya Jatin Saini. Approved profiles go live on the Consult page.</p>
+        </div>
+        <form id="astro-reg-form" onsubmit="handleAstrologerRegistration(event)" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+          <input id="reg-name" type="text" required placeholder="Full Name (e.g. Pt. Ramesh Sharma) *" class="px-3.5 py-2.5 rounded-xl bg-parchment-50 dark:bg-cosmic-950 border border-amber-300 dark:border-gold-500/30 text-sm" />
+          <input id="reg-title" type="text" required placeholder="Title (e.g. Vedic Jyotish Acharya) *" class="px-3.5 py-2.5 rounded-xl bg-parchment-50 dark:bg-cosmic-950 border border-amber-300 dark:border-gold-500/30 text-sm" />
+          <input id="reg-phone" type="tel" required placeholder="Mobile / WhatsApp Number *" class="px-3.5 py-2.5 rounded-xl bg-parchment-50 dark:bg-cosmic-950 border border-amber-300 dark:border-gold-500/30 text-sm" />
+          <input id="reg-city" type="text" required placeholder="City *" class="px-3.5 py-2.5 rounded-xl bg-parchment-50 dark:bg-cosmic-950 border border-amber-300 dark:border-gold-500/30 text-sm" />
+          <select id="reg-category" class="px-3.5 py-2.5 rounded-xl bg-parchment-50 dark:bg-cosmic-950 border border-amber-300 dark:border-gold-500/30 text-sm">
+            <option value="Vedic">Vedic Kundali</option>
+            <option value="Marriage">Marriage / Milan</option>
+            <option value="Vastu">Vastu &amp; Remedies</option>
+          </select>
+          <input id="reg-exp" type="number" min="1" max="60" value="5" required placeholder="Experience (Years)" class="px-3.5 py-2.5 rounded-xl bg-parchment-50 dark:bg-cosmic-950 border border-amber-300 dark:border-gold-500/30 text-sm" />
+          <input id="reg-rate" type="number" min="5" max="500" value="15" required placeholder="Rate (₹/min)" class="px-3.5 py-2.5 rounded-xl bg-parchment-50 dark:bg-cosmic-950 border border-amber-300 dark:border-gold-500/30 text-sm" />
+          <input id="reg-upi" type="text" placeholder="Your UPI ID (optional)" class="px-3.5 py-2.5 rounded-xl bg-parchment-50 dark:bg-cosmic-950 border border-amber-300 dark:border-gold-500/30 text-sm" />
+          <textarea id="reg-bio" rows="3" required placeholder="Brief Astrology Expertise &amp; Bio *" class="sm:col-span-2 px-3.5 py-2.5 rounded-xl bg-parchment-50 dark:bg-cosmic-950 border border-amber-300 dark:border-gold-500/30 text-sm"></textarea>
+          <button type="submit" class="sm:col-span-2 py-3 rounded-2xl bg-gradient-to-r from-saffron-600 to-vermilion-600 text-white font-bold text-sm shadow-lg">Submit Registration for Approval →</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- SECTION 10: PRIVATE OWNER PORTAL (ADMIN UI IS NEVER IN PUBLIC DOM UNTIL OWNER VERIFIES PIN) -->
+    <section id="section-admin" class="main-section hidden space-y-6">
+      <div id="admin-pin-gate" class="max-w-md mx-auto rounded-3xl bg-white/95 dark:bg-cosmic-900 border-2 border-amber-300 dark:border-gold-500/40 shadow-2xl p-6 sm:p-8 text-center space-y-4">
+        <div class="w-14 h-14 mx-auto rounded-2xl bg-gradient-to-br from-saffron-600 to-vermilion-600 text-white flex items-center justify-center text-2xl shadow-lg">🔒</div>
+        <div>
+          <h2 class="font-serif text-xl font-extrabold text-slate-900 dark:text-white">Owner Verification Required</h2>
+          <p class="text-xs text-slate-600 dark:text-slate-300 mt-1">Restricted strictly to website owner Acharya Jatin Saini. Unauthorized changes are blocked.</p>
+        </div>
+        <form onsubmit="unlockAdminPortal(event)" class="space-y-3">
+          <input id="admin-pin-input" type="password" inputmode="numeric" required autocomplete="off" maxlength="16" placeholder="Enter Owner Admin PIN" class="w-full px-4 py-3 rounded-2xl bg-parchment-50 dark:bg-cosmic-950 border-2 border-amber-300 dark:border-gold-500/35 text-center font-mono text-base tracking-[0.25em] focus:border-saffron-500 focus:outline-none" />
+          <p id="admin-lockout-msg" class="hidden text-xs font-bold text-rose-600 dark:text-rose-400"></p>
+          <button type="submit" class="w-full py-3 rounded-2xl bg-gradient-to-r from-saffron-600 to-vermilion-600 text-white font-bold text-sm shadow-lg">Verify &amp; Unlock Owner Control</button>
+        </form>
+        <button type="button" onclick="switchMainTab('home')" class="text-xs font-semibold text-slate-500 hover:text-saffron-700 underline">← Return to Website</button>
+      </div>
+
+      <!-- Dynamically mounted ONLY after verified Owner authentication; emptied immediately on lock -->
+      <div id="admin-dashboard" class="hidden space-y-5"></div>
+    </section>
+  </main>
+
+  <!-- Clean Customer Footer (Zero Admin Buttons/Hints Visible to Public) -->
+  <footer class="no-print relative z-10 mt-12 border-t-2 border-amber-300/70 dark:border-gold-500/25 bg-parchment-100/90 dark:bg-cosmic-950/90">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-600 dark:text-slate-300">
+      <div class="text-center sm:text-left">
+        <div class="font-serif font-extrabold text-sm sacred-gold-shimmer">ARYAVART ASTROLOGY</div>
+        <div class="mt-0.5">Authentic North Indian Parashari Jyotish • Chief Astrologer: <strong class="text-slate-800 dark:text-amber-100">Acharya Jatin Saini</strong></div>
+      </div>
+      <div class="flex flex-wrap items-center justify-center gap-3 font-semibold">
+        <button type="button" onclick="openCallInfoModal(event)" class="hover:text-saffron-700 dark:hover:text-gold-300 transition">📞 Call Acharya</button>
+        <span>•</span>
+        <button type="button" onclick="openWhatsAppDirect(event)" class="hover:text-emerald-700 dark:hover:text-emerald-300 transition">WhatsApp</button>
+        <span>•</span>
+        <button type="button" onclick="switchMainTab('chat')" class="hover:text-saffron-700 dark:hover:text-gold-300 transition">Live Chat</button>
+        <span>•</span>
+        <button type="button" onclick="switchMainTab('register')" class="hover:text-saffron-700 dark:hover:text-gold-300 transition">Join as Acharya</button>
+      </div>
+      <div class="text-[11px] font-devanagari font-bold text-saffron-700/80 dark:text-gold-300/80 select-none">
+        <span onclick="handleSecretDeskTap()" class="cursor-default">॥ शुभं भवतु ॥</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating Bottom-Left Contact Bar (Auto-hides on Live Chat tab so typing input is never blocked) -->
+  <div id="floating-contact-bar" class="no-print fixed bottom-5 left-4 z-[80] flex items-center gap-2">
+    <button type="button" onclick="openCallInfoModal(event)" class="px-3.5 py-2.5 rounded-full bg-saffron-600 text-white text-xs font-extrabold shadow-xl hover:bg-saffron-700 transition">📞 Call</button>
+    <button type="button" onclick="openWhatsAppDirect(event)" class="px-3.5 py-2.5 rounded-full bg-emerald-600 text-white text-xs font-extrabold shadow-xl hover:bg-emerald-700 transition">WhatsApp</button>
+  </div>
+
+  <!-- Modern Floating Live Chat Widget (Bottom-Right Launcher + Instant Popup Drawer on All Pages) -->
+  <div id="floating-chat-root" class="no-print fixed bottom-5 right-4 z-[85] flex flex-col items-end gap-3">
+    <div id="floating-chat-drawer" class="hidden w-[calc(100vw-2rem)] sm:w-[370px] h-[500px] max-h-[75vh] rounded-3xl bg-white dark:bg-cosmic-900 border-2 border-amber-300 dark:border-gold-500/40 shadow-2xl flex flex-col overflow-hidden animate-section-enter">
+      <div class="px-4 py-3 bg-gradient-to-r from-[#6D1808] via-[#9A2A0C] to-[#7C2D12] dark:from-[#101532] dark:to-[#1E1A4A] text-white flex items-center justify-between gap-2 shrink-0">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <div class="w-9 h-9 rounded-xl bg-gold-400 text-cosmic-950 font-serif font-extrabold flex items-center justify-center shrink-0">J</div>
+          <div class="min-w-0">
+            <div id="widget-astro-name" class="font-serif font-bold text-xs sm:text-sm truncate">Acharya Jatin Saini</div>
+            <div class="text-[10px] text-emerald-300 font-semibold">● Online • Private 1-on-1 Chat</div>
+          </div>
+        </div>
+        <div class="flex items-center gap-1">
+          <button type="button" onclick="toggleFloatingChatWidget(false); switchMainTab('chat');" title="Open Full Screen Live Chat" class="px-2 py-1 rounded-lg bg-white/15 hover:bg-white/25 text-[10px] font-bold">Full View</button>
+          <button type="button" onclick="toggleFloatingChatWidget(false)" aria-label="Close live chat widget" class="w-7 h-7 rounded-lg bg-white/15 hover:bg-rose-600 text-xs font-bold">✕</button>
+        </div>
+      </div>
+      <div id="widget-chat-messages" class="flex-1 overflow-y-auto p-3.5 space-y-2.5 bg-parchment-50/80 dark:bg-cosmic-950/70"></div>
+      <form onsubmit="sendFloatingChatMessage(event)" class="p-2.5 flex items-center gap-2 border-t border-amber-200 dark:border-gold-500/25 bg-white dark:bg-cosmic-900 shrink-0">
+        <input id="widget-chat-input" type="text" required maxlength="800" autocomplete="off" onkeydown="if(event.key==='Enter' && !event.shiftKey){event.preventDefault();sendFloatingChatMessage(event);}" placeholder="Type a message and press Enter..." class="flex-1 min-w-0 px-3.5 py-2.5 rounded-xl bg-parchment-50 dark:bg-cosmic-950 border border-amber-300 dark:border-gold-500/35 text-xs sm:text-sm focus:border-saffron-500 focus:outline-none" />
+        <button type="submit" class="px-4 py-2.5 rounded-xl bg-saffron-600 text-white font-bold text-xs shadow hover:bg-saffron-700 transition shrink-0">Send</button>
+      </form>
+    </div>
+
+    <button type="button" id="floating-chat-launcher" onclick="toggleFloatingChatWidget()" class="group inline-flex items-center gap-2.5 px-4 py-3 rounded-full bg-gradient-to-r from-indigo-600 via-violet-600 to-saffron-600 text-white font-bold text-xs sm:text-sm shadow-2xl ring-2 ring-white/40 hover:scale-105 transition">
+      <span class="relative flex h-2.5 w-2.5">
+        <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-300 opacity-75"></span>
+        <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-400"></span>
+      </span>
+      <span>Live Chat</span>
+      <span id="widget-unread-badge" class="hidden px-1.5 py-0.5 rounded-full bg-rose-500 text-white text-[10px] font-extrabold">1</span>
+    </button>
+  </div>
+
+  <!-- External Application Script (ES Module) -->
+  <script>
+    // Safe fallback stubs for inline handlers before ./app.js finishes loading
+    // (also prevents form reload & allows Acharya Desk to work in sandboxed previews)
+    (function () {
+      const pendingCalls = [];
+      let moduleReady = false;
+
+      function createStub(name) {
+        const fn = function (...args) {
+          // Only prevent default on form submits — NEVER block keydown/input typing
+          if (args[0] && args[0].type === 'submit' && typeof args[0].preventDefault === 'function') {
+            args[0].preventDefault();
+          }
+          if (moduleReady && typeof window[name] === 'function' && window[name] !== fn) {
+            return window[name].apply(this, args);
+          }
+          if (!args[0] || (args[0].type !== 'keydown' && args[0].type !== 'input')) {
+            pendingCalls.push({ name, args });
+          }
+        };
+        return fn;
+      }
+
+      const handlerNames = [
+        'switchMainTab', 'toggleMobileMenu', 'toggleTheme', 'toggleLanguage',
+        'focusBirthEntryForm', 'openDobGateModal', 'closeDobGateModal', 'handleDobGateSubmit',
+        'openUserAuthModal', 'closeUserAuthModal', 'switchUserAuthTab',
+        'handleUserSignup', 'handleUserLogin', 'handleUserLogout',
+        'clearCurrentChart', 'sync12HourTime', 'syncCityCoords',
+        'handleCityInput', 'selectCitySuggestion', 'onCityKeydown', 'resolveCustomCityCoords', 'toggleAntardasha',
+        'selectDashaLevel', 'jumpToCurrentDasha',
+        'renderGocharSection', 'resetGocharNow', 'setGocharRefMode', 'setGocharManualRashi',
+        'handleGenerateKundali', 'copyKundaliSummary', 'selectVarga',
+        'selectLifePredTab', 'handleCalculateMilan',
+        'renderFullPanchang', 'resetPanchangToday', 'selectRashifal',
+        'filterAstrologers', 'openConsultModal', 'closeConsultModal',
+        'updateConsultPricePreview', 'goToPaymentStep', 'backToDetailsStep',
+        'confirmPaymentAndStart', 'openClientChatFromBooking',
+        'openClientChatWindow', 'closeClientChatWindow', 'sendClientChatMessage',
+        'openCallInfoModal', 'closeCallInfoModal', 'openWhatsAppDirect', 'getPlatformPhone',
+        'getPlatformUpiId', 'startPortalChatSession',
+        'sendPortalChatMessage', 'insertPortalQuickMsg', 'resetPortalChatSession',
+        'toggleFloatingChatWidget', 'sendFloatingChatMessage', 'attachKundaliToChat', 'selectPortalOwnerSession',
+        'handleAstrologerRegistration', 'unlockAdminPortal', 'lockAdminPortal',
+        'switchAdminTab', 'saveOwnerProfile', 'saveWebsiteSettingsByOwner', 'toggleOwnerOnlineStatus',
+        'copyRegistrationLink', 'approveAstrologer', 'rejectAstrologer',
+        'selectAdminChatSession', 'sendAdminChatMessage', 'insertQuickAstroReply',
+        'updateBookingPaymentStatus', 'createDemoTestConsultation', 'exportSiteDataJson',
+        'importSiteDataJson', 'saveCustomFirebaseConfig', 'clearCustomFirebaseConfig',
+        'clearAllLocalConsultations', 'saveTelegramConfig', 'detectTelegramChatId',
+        'testTelegramConnection', 'disconnectTelegramBridge', 'pruneExpiredWebsiteChats',
+        'handleSecretDeskTap', 'showToast', 'copyTextValue',
+        'handleUpiLaunch', 'downloadFile', 'downloadAllProjectFiles'
+      ];
+
+      const stubs = {};
+      handlerNames.forEach((name) => {
+        const stub = createStub(name);
+        stubs[name] = stub;
+        if (typeof window[name] !== 'function') {
+          window[name] = stub;
+        }
+      });
+
+      window.__aryavartFlushHandlers = function (realHandlers) {
+        moduleReady = true;
+        Object.assign(window, realHandlers);
+        while (pendingCalls.length > 0) {
+          const call = pendingCalls.shift();
+          const fn = window[call.name];
+          if (typeof fn === 'function' && fn !== stubs[call.name]) {
+            try { fn.apply(null, call.args); } catch (e) { console.error(e); }
+          }
+        }
+      };
+
+      // Local fallback handlers when ./app.js cannot load (e.g., file:// or blob Preview)
+      const FB_RASHIS = [
+        { num: 1, name: 'Mesha (Aries)', short: 'Mesha', hi: 'मेष', sym: '♈', lord: 'Mars', lordKey: 'Ma', color: 'Red & Saffron', numLucky: '9, 1', dir: 'East', mantra: 'ॐ क्रां क्रीं क्रौं सः भौमाय नमः', upay: 'Offer jaggery & red flowers to Lord Hanuman or recite Hanuman Chalisa.' },
+        { num: 2, name: 'Vrishabha (Taurus)', short: 'Vrishabha', hi: 'वृषभ', sym: '♉', lord: 'Venus', lordKey: 'Ve', color: 'Cream & White', numLucky: '6, 5', dir: 'South-East', mantra: 'ॐ द्रां द्रीं द्रौं सः शुक्राय नमः', upay: 'Offer white sweets or rice to those in need and keep your workspace fragrant.' },
+        { num: 3, name: 'Mithuna (Gemini)', short: 'Mithuna', hi: 'मिथुन', sym: '♊', lord: 'Mercury', lordKey: 'Me', color: 'Emerald Green', numLucky: '5, 3', dir: 'North', mantra: 'ॐ ब्रां ब्रीं ब्रौं सः बुधाय नमः', upay: 'Feed green moong or spinach to cows and recite Vishnu Sahasranama.' },
+        { num: 4, name: 'Karka (Cancer)', short: 'Karka', hi: 'कर्क', sym: '♋', lord: 'Moon', lordKey: 'Mo', color: 'Pearl White', numLucky: '2, 7', dir: 'North-West', mantra: 'ॐ श्रां श्रीं श्रौं सः चन्द्रमसे नमः', upay: 'Offer raw milk mixed with water on Shivling and stay hydrated.' },
+        { num: 5, name: 'Simha (Leo)', short: 'Simha', hi: 'सिंह', sym: '♌', lord: 'Sun', lordKey: 'Su', color: 'Golden & Orange', numLucky: '1, 9', dir: 'East', mantra: 'ॐ ह्रां ह्रीं ह्रौं सः सूर्याय नमः', upay: 'Offer Arghya (water) to the rising Sun from a copper vessel.' },
+        { num: 6, name: 'Kanya (Virgo)', short: 'Kanya', hi: 'कन्या', sym: '♍', lord: 'Mercury', lordKey: 'Me', color: 'Mint & Green', numLucky: '5, 6', dir: 'North', mantra: 'ॐ गं गणपतये नमः', upay: 'Offer Durva grass to Lord Ganesha before important meetings.' },
+        { num: 7, name: 'Tula (Libra)', short: 'Tula', hi: 'तुला', sym: '♎', lord: 'Venus', lordKey: 'Ve', color: 'Silver & Pastel', numLucky: '6, 8', dir: 'West', mantra: 'ॐ श्रीं ह्रीं श्रीं कमले कमलालये प्रसीद प्रसीद नमः', upay: 'Light a pure ghee diya in the evening and maintain harmony in speech.' },
+        { num: 8, name: 'Vrishchika (Scorpio)', short: 'Vrishchika', hi: 'वृश्चिक', sym: '♏', lord: 'Mars', lordKey: 'Ma', color: 'Maroon & Coral', numLucky: '9, 3', dir: 'South', mantra: 'ॐ अं अंगारकाय नमः', upay: 'Recite Bajrang Baan or donate masoor dal on Tuesday.' },
+        { num: 9, name: 'Dhanu (Sagittarius)', short: 'Dhanu', hi: 'धनु', sym: '♐', lord: 'Jupiter', lordKey: 'Ju', color: 'Turmeric Yellow', numLucky: '3, 9', dir: 'North-East', mantra: 'ॐ ग्रां ग्रीं ग्रौं सः गुरवे नमः', upay: 'Apply a haldi or kesar tilak on your forehead and honor elders.' },
+        { num: 10, name: 'Makara (Capricorn)', short: 'Makara', hi: 'मकर', sym: '♑', lord: 'Saturn', lordKey: 'Sa', color: 'Royal Blue', numLucky: '8, 4', dir: 'West', mantra: 'ॐ प्रां प्रीं प्रौं सः शनैश्चराय नमः', upay: 'Light a mustard-oil diya under a Peepal tree at dusk.' },
+        { num: 11, name: 'Kumbha (Aquarius)', short: 'Kumbha', hi: 'कुंभ', sym: '♒', lord: 'Saturn', lordKey: 'Sa', color: 'Indigo & Teal', numLucky: '8, 6', dir: 'West', mantra: 'ॐ शं शनैश्चराय नमः', upay: 'Donate black sesame or serve working-class helpers humbly.' },
+        { num: 12, name: 'Meena (Pisces)', short: 'Meena', hi: 'मीन', sym: '♓', lord: 'Jupiter', lordKey: 'Ju', color: 'Saffron Yellow', numLucky: '3, 7', dir: 'North-East', mantra: 'ॐ नमो भगवते वासुदेवाय', upay: 'Offer yellow flowers to Lord Vishnu and donate chana dal.' }
+      ];
+      const FB_NAKSHATRAS = [
+        'Ashwini', 'Bharani', 'Krittika', 'Rohini', 'Mrigashira', 'Ardra', 'Punarvasu', 'Pushya', 'Ashlesha',
+        'Magha', 'Purva Phalguni', 'Uttara Phalguni', 'Hasta', 'Chitra', 'Swati', 'Vishakha', 'Anuradha', 'Jyeshtha',
+        'Mula', 'Purva Ashadha', 'Uttara Ashadha', 'Shravana', 'Dhanishta', 'Shatabhisha', 'Purva Bhadrapada', 'Uttara Bhadrapada', 'Revati'
+      ];
+      const FB_GOOD_HOUSES = {
+        Su: [3, 6, 10, 11], Mo: [1, 3, 6, 7, 10, 11], Ma: [3, 6, 11],
+        Me: [2, 4, 6, 8, 10, 11], Ju: [2, 5, 7, 9, 11], Ve: [1, 2, 3, 4, 5, 8, 9, 11, 12],
+        Sa: [3, 6, 11], Ra: [3, 6, 10, 11], Ke: [3, 6, 10, 11]
+      };
+      const FB_HOUSE_FOCUS = [
+        '', 'Self, Vitality & Initiative', 'Wealth, Family & Speech', 'Courage, Siblings & Short Travel',
+        'Home, Peace & Property', 'Intellect, Romance & Creativity', 'Service, Competition & Health',
+        'Partnerships & Marriage', 'Transformation & Deep Research', 'Luck, Dharma & Mentors',
+        'Career, Status & Recognition', 'Gains, Income & Wishes', 'Expenses, Sleep & Spirituality'
+      ];
+      const FB_STATE = { gocharRef: 'moon', gocharRashi: 1, rashifalIdx: 0 };
+
+      function fbNorm(d) { return ((d % 360) + 360) % 360; }
+      function fbToJD(dateStr, timeStr, tz) {
+        const [Y, M, D] = String(dateStr).split('-').map(Number);
+        const [hh, mm] = String(timeStr || '12:00').split(':').map(Number);
+        const ut = (hh || 0) + (mm || 0) / 60 - (tz || 5.5);
+        let y = Y, m = M;
+        if (m <= 2) { y -= 1; m += 12; }
+        const A = Math.floor(y / 100);
+        const B = 2 - A + Math.floor(A / 4);
+        return Math.floor(365.25 * (y + 4716)) + Math.floor(30.6001 * (m + 1)) + D + ut / 24 + B - 1524.5;
+      }
+
+      function fbCalcSidereal(dateStr, timeStr, lat, lon, tz) {
+        const jd = fbToJD(dateStr, timeStr, tz);
+        const T = (jd - 2451545.0) / 36525.0;
+        const d = jd - 2451545.0;
+        const rad = Math.PI / 180;
+        const ayanamsa = 23.853055 + 1.3969713 * T + 0.000308 * T * T;
+
+        // Sun (Solar longitude)
+        const L0 = fbNorm(280.46646 + 36000.76983 * T);
+        const Ms = fbNorm(357.52911 + 35999.05029 * T);
+        const sunTrop = fbNorm(L0 + (1.914602 - 0.004817 * T) * Math.sin(Ms * rad) + 0.019993 * Math.sin(2 * Ms * rad));
+
+        // Moon (Expanded ELP terms)
+        const Lm = fbNorm(218.3164591 + 481267.88134236 * T);
+        const Dm = fbNorm(297.8502042 + 445267.1115168 * T);
+        const Mm = fbNorm(134.9634114 + 477198.8676313 * T);
+        const Fm = fbNorm(93.2720993 + 483202.0175273 * T);
+        const moonTrop = fbNorm(
+          Lm + 6.288774 * Math.sin(Mm * rad) + 1.274027 * Math.sin((2 * Dm - Mm) * rad)
+          + 0.658314 * Math.sin(2 * Dm * rad) + 0.213618 * Math.sin(2 * Mm * rad)
+          - 0.185116 * Math.sin(Ms * rad) - 0.114332 * Math.sin(2 * Fm * rad)
+        );
+
+        // Earth heliocentric coords for geocentric planets
+        const eLon = fbNorm(sunTrop + 180) * rad;
+        const eR = 1.00014 - 0.01671 * Math.cos(Ms * rad);
+        const ex = eR * Math.cos(eLon), ey = eR * Math.sin(eLon);
+
+        const keplerGeo = (a, e, N0, N1, w0, w1, M0, M1, inc) => {
+          const M = fbNorm(M0 + M1 * d) * rad;
+          let E = M + e * Math.sin(M);
+          for (let i = 0; i < 4; i++) E -= (E - e * Math.sin(E) - M) / (1 - e * Math.cos(E));
+          const xv = a * (Math.cos(E) - e), yv = a * Math.sqrt(1 - e * e) * Math.sin(E);
+          const v = Math.atan2(yv, xv), r = Math.hypot(xv, yv);
+          const N = fbNorm(N0 + N1 * d) * rad;
+          const w = fbNorm(w0 + w1 * d) * rad;
+          const iR = inc * rad;
+          const xh = r * (Math.cos(N) * Math.cos(v + w) - Math.sin(N) * Math.sin(v + w) * Math.cos(iR));
+          const yh = r * (Math.sin(N) * Math.cos(v + w) + Math.cos(N) * Math.sin(v + w) * Math.cos(iR));
+          return fbNorm(Math.atan2(yh - ey, xh - ex) / rad);
+        };
+
+        const defs = [
+          { key: 'Su', name: 'Sun (Surya)', trop: sunTrop, retro: false },
+          { key: 'Mo', name: 'Moon (Chandra)', trop: moonTrop, retro: false },
+          { key: 'Ma', name: 'Mars (Mangal)', trop: keplerGeo(1.52368, 0.09340, 49.5574, 2.11081e-5, 286.5016, 2.92961e-5, 18.6021, 0.5240207766, 1.8497) },
+          { key: 'Me', name: 'Mercury (Budha)', trop: keplerGeo(0.38710, 0.20563, 48.3313, 3.24587e-5, 29.1241, 1.01444e-5, 168.6562, 4.0923344368, 7.0047) },
+          { key: 'Ju', name: 'Jupiter (Guru)', trop: keplerGeo(5.20256, 0.04849, 100.4542, 2.76854e-5, 273.8777, 1.64505e-5, 19.8950, 0.0830853001, 1.3030) },
+          { key: 'Ve', name: 'Venus (Shukra)', trop: keplerGeo(0.72333, 0.00677, 76.6799, 2.46590e-5, 54.8910, 1.38374e-5, 48.0052, 1.6021302244, 3.3946) },
+          { key: 'Sa', name: 'Saturn (Shani)', trop: keplerGeo(9.55475, 0.05555, 113.6634, 2.38980e-5, 339.3939, 2.97661e-5, 316.9670, 0.0334442282, 2.4886) },
+          { key: 'Ra', name: 'Rahu (North Node)', trop: fbNorm(125.04452 - 1934.136261 * T), retro: true }
+        ];
+        defs.push({ key: 'Ke', name: 'Ketu (South Node)', trop: fbNorm(defs[7].trop + 180), retro: true });
+
+        // Ascendant (Lagna)
+        const gmst = fbNorm(280.46061837 + 360.98564736629 * d);
+        const lst = fbNorm(gmst + (lon || 77.209)) * rad;
+        const eps = (23.439291 - 0.0130042 * T) * rad;
+        const phi = (lat || 28.6139) * rad;
+        const ascTrop = fbNorm(Math.atan2(Math.cos(lst), -(Math.sin(lst) * Math.cos(eps) + Math.tan(phi) * Math.sin(eps))) / rad);
+        const lagnaLon = fbNorm(ascTrop - ayanamsa);
+        const lagnaSign = Math.floor(lagnaLon / 30) + 1;
+
+        const planets = defs.map((p) => {
+          const lonSid = fbNorm(p.trop - ayanamsa);
+          const signNum = Math.floor(lonSid / 30) + 1;
+          const degInSign = lonSid % 30;
+          const deg = Math.floor(degInSign);
+          const min = Math.floor((degInSign - deg) * 60);
+          const nakIdx = Math.floor(lonSid / (360 / 27)) % 27;
+          const pada = Math.floor((lonSid % (360 / 27)) / (360 / 108)) + 1;
+          return {
+            key: p.key, name: p.name, lon: lonSid, signNum, rashi: FB_RASHIS[signNum - 1],
+            degInSign, degStr: `${String(deg).padStart(2, '0')}°${String(min).padStart(2, '0')}'`,
+            nakshatra: FB_NAKSHATRAS[nakIdx], pada, retro: Boolean(p.retro)
+          };
+        });
+        return { planets, lagnaSign, lagnaLon, ayanamsa };
+      }
+
+      function fbRenderNorthChart(refSign, planets) {
+        const isDark = document.documentElement.classList.contains('dark');
+        const bg = isDark ? '#0B1026' : '#FFFBF0';
+        const line = isDark ? '#D4AF37' : '#B45309';
+        const rashiCol = isDark ? '#FDE047' : '#9A3412';
+        const pCol = isDark ? '#F8FAFC' : '#1E293B';
+
+        const rashiPos = {
+          1: [200, 174], 2: [100, 82], 3: [78, 100], 4: [174, 200],
+          5: [78, 300], 6: [100, 326], 7: [200, 234], 8: [300, 326],
+          9: [322, 300], 10: [226, 200], 11: [322, 100], 12: [300, 82]
+        };
+        const centers = {
+          1: [200, 96, 2], 2: [100, 38, 2], 3: [38, 102, 1], 4: [100, 200, 2],
+          5: [38, 298, 1], 6: [100, 362, 2], 7: [200, 304, 2], 8: [300, 362, 2],
+          9: [362, 298, 1], 10: [300, 200, 2], 11: [362, 102, 1], 12: [300, 38, 2]
+        };
+        const byHouse = {};
+        for (let h = 1; h <= 12; h++) byHouse[h] = [];
+        planets.forEach((p) => {
+          const h = ((p.signNum - refSign + 12) % 12) + 1;
+          byHouse[h].push(p);
+        });
+
+        let labels = '';
+        for (let h = 1; h <= 12; h++) {
+          const sign = ((refSign - 1 + h - 1) % 12) + 1;
+          const [rx, ry] = rashiPos[h];
+          labels += `<text x="${rx}" y="${ry}" text-anchor="middle" font-size="11" font-weight="800" fill="${rashiCol}">${sign}</text>`;
+          const list = byHouse[h];
+          const [cx, cy, maxCols] = centers[h];
+          const cols = list.length <= 2 ? 1 : maxCols;
+          const rows = Math.ceil(list.length / cols);
+          const fontSize = list.length >= 5 ? 9.5 : 11;
+          const rowGap = list.length >= 5 ? 12 : 14;
+          const colGap = cols === 2 ? 44 : 0;
+          list.forEach((p, idx) => {
+            const r = Math.floor(idx / cols), c = idx % cols;
+            const inRow = Math.min(cols, list.length - r * cols);
+            const px = cx + (inRow === 2 ? (c === 0 ? -colGap / 2 : colGap / 2) : 0);
+            const py = cy - ((rows - 1) * rowGap) / 2 + r * rowGap;
+            const tag = `${p.key}${p.retro ? 'ᴿ' : ''} ${String(Math.floor(p.degInSign)).padStart(2, '0')}°`;
+            labels += `<text x="${px.toFixed(1)}" y="${py.toFixed(1)}" text-anchor="middle" dominant-baseline="middle" font-size="${fontSize}" font-weight="700" fill="${pCol}">${tag}</text>`;
+          });
+        }
+        return `<svg viewBox="0 0 400 400" class="w-full h-full select-none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="8" y="8" width="384" height="384" rx="14" fill="${bg}" stroke="${line}" stroke-width="2.5"/>
+          <line x1="8" y1="8" x2="392" y2="392" stroke="${line}" stroke-width="1.6"/>
+          <line x1="392" y1="8" x2="8" y2="392" stroke="${line}" stroke-width="1.6"/>
+          <polygon points="200,8 392,200 200,392 8,200" fill="none" stroke="${line}" stroke-width="1.8"/>
+          ${labels}
+        </svg>`;
+      }
+
+      window.sync12HourTime = function (prefix) {
+        const h = parseInt(document.getElementById(prefix + '-hour')?.value, 10);
+        const m = parseInt(document.getElementById(prefix + '-min')?.value, 10);
+        const ap = document.getElementById(prefix + '-ampm')?.value || 'AM';
+        const hid = document.getElementById(prefix + '-time');
+        if (!hid || Number.isNaN(h) || Number.isNaN(m)) return;
+        let h24 = h % 12;
+        if (ap === 'PM') h24 += 12;
+        hid.value = `${String(h24).padStart(2, '0')}:${String(m).padStart(2, '0')}`;
+      };
+
+      window.resetGocharNow = function (rerender) {
+        const now = new Date();
+        const pad = (n) => String(n).padStart(2, '0');
+        const dEl = document.getElementById('gch-date');
+        if (dEl) dEl.value = `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`;
+        let h = now.getHours();
+        const ap = h >= 12 ? 'PM' : 'AM';
+        h = h % 12 || 12;
+        const hEl = document.getElementById('gch-hour');
+        const mEl = document.getElementById('gch-min');
+        const apEl = document.getElementById('gch-ampm');
+        if (hEl) hEl.value = pad(h);
+        if (mEl) mEl.value = pad(now.getMinutes());
+        if (apEl) apEl.value = ap;
+        window.sync12HourTime('gch');
+        if (rerender !== false) window.renderGocharSection();
+      };
+
+      window.setGocharRefMode = function (mode) {
+        FB_STATE.gocharRef = mode;
+        window.renderGocharSection();
+      };
+
+      window.setGocharManualRashi = function (val) {
+        FB_STATE.gocharRashi = Math.max(1, Math.min(12, parseInt(val, 10) || 1));
+        window.renderGocharSection();
+      };
+
+      window.renderGocharSection = function () {
+        if (window.__aryavartModuleLoaded) return;
+        const dEl = document.getElementById('gch-date');
+        if (!dEl || !dEl.value) window.resetGocharNow(false);
+        const dateStr = dEl?.value || new Date().toISOString().split('T')[0];
+        window.sync12HourTime('gch');
+        const timeStr = document.getElementById('gch-time')?.value || '12:00';
+        const data = fbCalcSidereal(dateStr, timeStr, 28.6139, 77.2090, 5.5);
+
+        const refSign = FB_STATE.gocharRef === 'transit' ? data.lagnaSign : FB_STATE.gocharRashi;
+        const refRashi = FB_RASHIS[refSign - 1];
+        const manualWrap = document.getElementById('gochar-manual-rashi-wrap');
+        if (manualWrap) manualWrap.classList.toggle('hidden', FB_STATE.gocharRef === 'transit');
+
+        document.querySelectorAll('.gochar-ref-btn').forEach((btn) => {
+          const active = btn.dataset.gocharRef === FB_STATE.gocharRef;
+          btn.className = `gochar-ref-btn px-3 py-1.5 rounded-xl text-xs font-bold transition ${active ? 'bg-saffron-600 text-white shadow' : 'bg-amber-100/80 dark:bg-cosmic-800 text-slate-700 dark:text-slate-200'}`;
+        });
+
+        const meta = document.getElementById('gochar-meta-banner');
+        if (meta) meta.textContent = `Sidereal Lahiri Gochar • ${dateStr} (${document.getElementById('gch-hour')?.value || '12'}:${document.getElementById('gch-min')?.value || '00'} ${document.getElementById('gch-ampm')?.value || 'PM'} IST) • Reference: ${refRashi.name}`;
+        const badge = document.getElementById('gochar-chart-badge');
+        if (badge) badge.textContent = `${refRashi.short} (${refSign}) Ref`;
+
+        const chartBox = document.getElementById('chart-gochar-container');
+        if (chartBox) chartBox.innerHTML = fbRenderNorthChart(refSign, data.planets);
+
+        const byKey = Object.fromEntries(data.planets.map((p) => [p.key, p]));
+        const houseOf = (p) => ((p.signNum - refSign + 12) % 12) + 1;
+        const saH = houseOf(byKey.Sa), juH = houseOf(byKey.Ju), raH = houseOf(byKey.Ra), keH = houseOf(byKey.Ke);
+        const sadeText = saH === 12 ? 'Sade Sati Phase 1 (Rising — 12th House)' : saH === 1 ? 'Sade Sati Phase 2 (Peak — 1st House)' : saH === 2 ? 'Sade Sati Phase 3 (Setting — 2nd House)' : (saH === 4 || saH === 8) ? `Shani Dhaiya (House ${saH})` : `No Sade Sati (House ${saH})`;
+
+        const hl = document.getElementById('gochar-highlights-grid');
+        if (hl) {
+          hl.innerHTML = `
+            <div class="rounded-3xl bg-white/95 dark:bg-cosmic-900 border border-amber-300 p-4 space-y-1">
+              <div class="text-[11px] font-bold uppercase text-saffron-700 dark:text-gold-300">Shani Gochar (Saturn)</div>
+              <div class="font-serif font-extrabold text-sm">${byKey.Sa.rashi.name} • ${byKey.Sa.degStr}</div>
+              <div class="text-xs text-slate-600 dark:text-slate-300">${sadeText}</div>
+            </div>
+            <div class="rounded-3xl bg-white/95 dark:bg-cosmic-900 border border-amber-300 p-4 space-y-1">
+              <div class="text-[11px] font-bold uppercase text-emerald-700 dark:text-emerald-300">Guru Gochar (Jupiter)</div>
+              <div class="font-serif font-extrabold text-sm">${byKey.Ju.rashi.name} • ${byKey.Ju.degStr}</div>
+              <div class="text-xs text-slate-600 dark:text-slate-300">House ${juH} (${FB_GOOD_HOUSES.Ju.includes(juH) ? 'Shubh / Supportive' : 'Steady Growth'}) • ${FB_HOUSE_FOCUS[juH]}</div>
+            </div>
+            <div class="rounded-3xl bg-white/95 dark:bg-cosmic-900 border border-amber-300 p-4 space-y-1">
+              <div class="text-[11px] font-bold uppercase text-indigo-700 dark:text-indigo-300">Rahu–Ketu Karmic Axis</div>
+              <div class="font-serif font-extrabold text-sm">Rahu ${byKey.Ra.rashi.short} (H${raH}) / Ketu ${byKey.Ke.rashi.short} (H${keH})</div>
+              <div class="text-xs text-slate-600 dark:text-slate-300">${FB_HOUSE_FOCUS[raH]} &amp; ${FB_HOUSE_FOCUS[keH]}</div>
+            </div>`;
+        }
+
+        const tbody = document.getElementById('gochar-table-body');
+        if (tbody) {
+          tbody.innerHTML = data.planets.map((p) => {
+            const h = houseOf(p);
+            const isGood = FB_GOOD_HOUSES[p.key].includes(h);
+            const isCaution = [6, 8, 12].includes(h) && !isGood;
+            const phal = isGood ? 'Shubh' : isCaution ? 'Savdhan' : 'Madhyam';
+            const cls = isGood ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-500/20 dark:text-emerald-300' : isCaution ? 'bg-rose-100 text-rose-800 dark:bg-rose-500/20 dark:text-rose-300' : 'bg-amber-100 text-amber-800 dark:bg-gold-500/20 dark:text-gold-300';
+            return `<tr>
+              <td class="py-2.5 px-2 font-bold">${p.name}${p.retro ? ' <span class="text-rose-600 text-[10px]">(R)</span>' : ''}</td>
+              <td class="py-2.5 px-2">${p.rashi.short} (${p.signNum})</td>
+              <td class="py-2.5 px-2 font-mono text-xs">${p.degStr}</td>
+              <td class="py-2.5 px-2 font-bold">H${h}</td>
+              <td class="py-2.5 px-2 text-xs">${p.nakshatra} (P${p.pada})</td>
+              <td class="py-2.5 px-2"><span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${cls}">${phal}</span></td>
+              <td class="py-2.5 px-2 text-xs text-slate-600 dark:text-slate-300">${FB_HOUSE_FOCUS[h]}</td>
+            </tr>`;
+          }).join('');
+        }
+      };
+
+      window.selectRashifal = function (idx) {
+        if (window.__aryavartModuleLoaded) return;
+        const i = Math.max(0, Math.min(11, parseInt(idx, 10) || 0));
+        FB_STATE.rashifalIdx = i;
+        const sel = document.getElementById('rashifal-selector');
+        if (sel) {
+          sel.innerHTML = FB_RASHIS.map((r, k) => `
+            <button type="button" onclick="selectRashifal(${k})" class="p-2.5 rounded-2xl border text-center transition ${k === i ? 'bg-indigo-600 text-white border-indigo-600 shadow-lg' : 'bg-parchment-50 dark:bg-cosmic-950 border-amber-200 dark:border-gold-500/25 hover:border-indigo-400'}">
+              <div class="text-lg leading-none">${r.sym}</div>
+              <div class="text-xs font-extrabold mt-1">${r.short}</div>
+              <div class="text-[10px] opacity-80 font-devanagari">${r.hi}</div>
+            </button>`).join('');
+        }
+
+        const now = new Date();
+        const pad = (n) => String(n).padStart(2, '0');
+        const dateStr = `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`;
+        const timeStr = `${pad(now.getHours())}:${pad(now.getMinutes())}`;
+        const transit = fbCalcSidereal(dateStr, timeStr, 28.6139, 77.2090, 5.5);
+        const byKey = Object.fromEntries(transit.planets.map((p) => [p.key, p]));
+        const r = FB_RASHIS[i];
+        const signNum = i + 1;
+        const houseOf = (p) => ((p.signNum - signNum + 12) % 12) + 1;
+        const moH = houseOf(byKey.Mo), lordH = houseOf(byKey[r.lordKey]), juH = houseOf(byKey.Ju), veH = houseOf(byKey.Ve), maH = houseOf(byKey.Ma);
+        const isChandrashtama = moH === 8;
+        const isShubhMoon = FB_GOOD_HOUSES.Mo.includes(moH);
+        const score = (base, good) => Math.min(96, Math.max(58, base + (good ? 14 : -4)));
+        const sCareer = score(74, FB_GOOD_HOUSES[r.lordKey].includes(lordH) || [1, 3, 6, 10, 11].includes(moH));
+        const sFin = score(72, FB_GOOD_HOUSES.Ju.includes(juH) || [2, 5, 9, 11].includes(moH));
+        const sLove = score(75, FB_GOOD_HOUSES.Ve.includes(veH) || [1, 5, 7, 11].includes(moH));
+        const sHealth = score(76, !isChandrashtama && ![6, 12].includes(moH));
+
+        const card = document.getElementById('rashifal-detail-card');
+        if (card) {
+          card.innerHTML = `
+            <div class="space-y-5">
+              <div class="flex flex-wrap items-start justify-between gap-3 border-b border-amber-200 dark:border-gold-500/20 pb-4">
+                <div>
+                  <span class="px-2.5 py-1 rounded-full text-[11px] font-bold ${isChandrashtama ? 'bg-rose-100 text-rose-800 dark:bg-rose-500/20 dark:text-rose-300' : isShubhMoon ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-500/20 dark:text-emerald-300' : 'bg-amber-100 text-saffron-800 dark:bg-gold-500/20 dark:text-gold-300'}">
+                    ${isChandrashtama ? '⚠ Chandrashtama Alert (Moon in 8th House)' : isShubhMoon ? `✦ Shubh Chandra Gochar (Moon in House ${moH})` : `● Balanced Chandra Transit (House ${moH})`}
+                  </span>
+                  <h3 class="font-serif text-2xl font-extrabold mt-2">${r.sym} ${r.name} <span class="font-devanagari text-lg text-saffron-700 dark:text-gold-300">(${r.hi} राशि)</span></h3>
+                  <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Live Sidereal Transit for ${dateStr} • Moon in <strong>${byKey.Mo.rashi.short} (${byKey.Mo.nakshatra})</strong> • Rashi Lord <strong>${r.lord}</strong> in House ${lordH} (${byKey[r.lordKey].rashi.short})</p>
+                </div>
+                <button type="button" onclick="setGocharRefMode('moon'); setGocharManualRashi(${signNum}); document.getElementById('gochar-rashi-select').value='${signNum}'; switchMainTab('gochar');" class="px-4 py-2 rounded-xl bg-indigo-600 text-white text-xs font-bold shadow hover:bg-indigo-700 transition">View Full Gochar Chart →</button>
+              </div>
+
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                <div class="p-3 rounded-2xl bg-amber-50 dark:bg-cosmic-950 border border-amber-200 dark:border-gold-500/20"><div class="text-[11px] font-bold text-slate-500">Career &amp; Work</div><div class="font-serif text-xl font-extrabold text-saffron-700 dark:text-gold-300">${sCareer}%</div></div>
+                <div class="p-3 rounded-2xl bg-amber-50 dark:bg-cosmic-950 border border-amber-200 dark:border-gold-500/20"><div class="text-[11px] font-bold text-slate-500">Wealth &amp; Gains</div><div class="font-serif text-xl font-extrabold text-emerald-700 dark:text-emerald-300">${sFin}%</div></div>
+                <div class="p-3 rounded-2xl bg-amber-50 dark:bg-cosmic-950 border border-amber-200 dark:border-gold-500/20"><div class="text-[11px] font-bold text-slate-500">Love &amp; Family</div><div class="font-serif text-xl font-extrabold text-rose-700 dark:text-rose-300">${sLove}%</div></div>
+                <div class="p-3 rounded-2xl bg-amber-50 dark:bg-cosmic-950 border border-amber-200 dark:border-gold-500/20"><div class="text-[11px] font-bold text-slate-500">Health &amp; Mind</div><div class="font-serif text-xl font-extrabold text-indigo-700 dark:text-indigo-300">${sHealth}%</div></div>
+              </div>
+
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs sm:text-sm leading-relaxed">
+                <div class="p-4 rounded-2xl bg-parchment-50 dark:bg-cosmic-950 border border-amber-200/80 dark:border-gold-500/20 space-y-1">
+                  <div class="font-serif font-bold text-saffron-700 dark:text-gold-300">Career &amp; Karma</div>
+                  <p class="text-slate-700 dark:text-slate-200">With ${r.lord} transiting House ${lordH} (${FB_HOUSE_FOCUS[lordH]}) and Moon activating House ${moH}, focus on structured execution and clear documentation. ${isChandrashtama ? 'Postpone irreversible agreements until tomorrow and verify numbers twice.' : 'Senior support and disciplined follow-through bring measurable recognition.'}</p>
+                </div>
+                <div class="p-4 rounded-2xl bg-parchment-50 dark:bg-cosmic-950 border border-amber-200/80 dark:border-gold-500/20 space-y-1">
+                  <div class="font-serif font-bold text-emerald-700 dark:text-emerald-300">Finance &amp; Wealth</div>
+                  <p class="text-slate-700 dark:text-slate-200">Guru in House ${juH} (${byKey.Ju.rashi.short}) guides long-term financial wisdom. Review recurring commitments, prioritize steady savings, and avoid impulsive speculative entries during Rahu Kaal.</p>
+                </div>
+                <div class="p-4 rounded-2xl bg-parchment-50 dark:bg-cosmic-950 border border-amber-200/80 dark:border-gold-500/20 space-y-1">
+                  <div class="font-serif font-bold text-rose-700 dark:text-rose-300">Relationships &amp; Home</div>
+                  <p class="text-slate-700 dark:text-slate-200">Venus in House ${veH} (${byKey.Ve.rashi.short}) softens emotional communication. Listen patiently to elders and partner before reacting—shared evening meals strengthen domestic peace.</p>
+                </div>
+                <div class="p-4 rounded-2xl bg-parchment-50 dark:bg-cosmic-950 border border-amber-200/80 dark:border-gold-500/20 space-y-1">
+                  <div class="font-serif font-bold text-indigo-700 dark:text-indigo-300">Health, Vitality &amp; Energy</div>
+                  <p class="text-slate-700 dark:text-slate-200">Mars in House ${maH} drives physical stamina. Balance workload with warm sattvik meals, hydration, and 10 minutes of evening pranayama to calm mental restlessness.</p>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+                <div class="p-3.5 rounded-2xl bg-white dark:bg-cosmic-950 border border-amber-200 dark:border-gold-500/20"><strong>Lucky Elements:</strong><br/>Color: ${r.color} • Numbers: ${r.numLucky} • Direction: ${r.dir}</div>
+                <div class="p-3.5 rounded-2xl bg-white dark:bg-cosmic-950 border border-amber-200 dark:border-gold-500/20"><strong>Vedic Mantra:</strong><br/><span class="font-devanagari font-bold text-saffron-700 dark:text-gold-300">${r.mantra}</span></div>
+                <div class="p-3.5 rounded-2xl bg-white dark:bg-cosmic-950 border border-amber-200 dark:border-gold-500/20"><strong>Today's Upay:</strong><br/>${r.upay}</div>
+              </div>
+            </div>`;
+        }
+      };
+
+      window.switchMainTab = function (tab) {
+        const valid = ['home', 'kundali', 'varga', 'prediction', 'gochar', 'milan', 'panchang', 'rashifal', 'astrologers', 'chat', 'register', 'admin'];
+        const target = valid.includes(tab) ? tab : 'home';
+        document.querySelectorAll('.main-section').forEach((s) => s.classList.add('hidden'));
+        const sec = document.getElementById('section-' + target);
+        if (sec) sec.classList.remove('hidden');
+        document.querySelectorAll('.nav-tab-btn').forEach((btn) => {
+          const active = btn.dataset.navTab === target;
+          btn.classList.toggle('bg-saffron-600', active);
+          btn.classList.toggle('text-white', active);
+        });
+        document.getElementById('floating-chat-root')?.classList.toggle('hidden', target === 'chat');
+        document.getElementById('floating-contact-bar')?.classList.toggle('hidden', target === 'chat');
+        document.getElementById('mobile-nav-menu')?.classList.add('hidden');
+        if (target === 'gochar' && !window.__aryavartModuleLoaded) window.renderGocharSection();
+        if (target === 'rashifal' && !window.__aryavartModuleLoaded) window.selectRashifal(FB_STATE.rashifalIdx);
+        if (target === 'chat') setTimeout(() => document.getElementById('portal-chat-input')?.focus(), 80);
+        if (!moduleReady) pendingCalls.push({ name: 'switchMainTab', args: [target] });
+      };
+
+      // Instant fallback chat send so typing + Enter/Send ALWAYS displays message even if app.js is delayed/offline
+      function appendFallbackBubble(containerId, text) {
+        const box = document.getElementById(containerId);
+        if (!box) return;
+        const wrap = document.createElement('div');
+        wrap.className = 'flex justify-end';
+        const bubble = document.createElement('div');
+        bubble.className = 'max-w-[82%] rounded-2xl rounded-br-sm px-4 py-2.5 bg-saffron-600 text-white shadow-sm';
+        const meta = document.createElement('div');
+        meta.className = 'text-[10px] text-amber-100/90 font-semibold mb-0.5';
+        meta.textContent = 'You • ' + new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+        const body = document.createElement('div');
+        body.className = 'text-xs sm:text-sm whitespace-pre-wrap break-words';
+        body.textContent = text;
+        bubble.appendChild(meta);
+        bubble.appendChild(body);
+        wrap.appendChild(bubble);
+        box.appendChild(wrap);
+        box.scrollTop = box.scrollHeight;
+      }
+
+      window.sendPortalChatMessage = function (e) {
+        if (e && e.preventDefault) e.preventDefault();
+        const inp = document.getElementById('portal-chat-input');
+        const text = String(inp?.value || '').trim();
+        if (!text) return;
+        inp.value = '';
+        appendFallbackBubble('portal-chat-messages', text);
+        appendFallbackBubble('widget-chat-messages', text);
+      };
+
+      window.sendFloatingChatMessage = function (e) {
+        if (e && e.preventDefault) e.preventDefault();
+        const inp = document.getElementById('widget-chat-input');
+        const text = String(inp?.value || '').trim();
+        if (!text) return;
+        inp.value = '';
+        appendFallbackBubble('widget-chat-messages', text);
+        appendFallbackBubble('portal-chat-messages', text);
+      };
+
+      window.insertPortalQuickMsg = function (text) {
+        const inp = document.getElementById('portal-chat-input');
+        if (inp) { inp.value = text; inp.focus(); }
+      };
+
+      let fallbackSecretTaps = 0;
+      let fallbackSecretTimer = null;
+      window.handleSecretDeskTap = function () {
+        fallbackSecretTaps++;
+        clearTimeout(fallbackSecretTimer);
+        fallbackSecretTimer = setTimeout(() => { fallbackSecretTaps = 0; }, 2200);
+        if (fallbackSecretTaps >= 5) {
+          fallbackSecretTaps = 0;
+          window.switchMainTab('admin');
+        }
+      };
+
+      document.addEventListener('keydown', function (ev) {
+        if (ev.ctrlKey && ev.shiftKey && ev.key && ev.key.toLowerCase() === 'a') {
+          ev.preventDefault();
+          window.switchMainTab('admin');
+        }
+      });
+
+      window.toggleFloatingChatWidget = function (forceState) {
+        const d = document.getElementById('floating-chat-drawer');
+        if (!d) return;
+        const open = typeof forceState === 'boolean' ? forceState : d.classList.contains('hidden');
+        d.classList.toggle('hidden', !open);
+        if (open) setTimeout(() => document.getElementById('widget-chat-input')?.focus(), 80);
+      };
+
+      window.toggleMobileMenu = function () {
+        const menu = document.getElementById('mobile-nav-menu');
+        if (!menu) return;
+        const willOpen = menu.classList.contains('hidden');
+        menu.classList.toggle('hidden', !willOpen);
+        document.getElementById('mobile-menu-btn')?.setAttribute('aria-expanded', String(willOpen));
+        const lbl = document.getElementById('mobile-menu-label');
+        if (lbl) lbl.textContent = willOpen ? '✕ Close' : '☰ Menu';
+      };
+
+      window.switchAdminTab = function (tab) {
+        document.querySelectorAll('.admin-panel').forEach((p) => p.classList.add('hidden'));
+        document.getElementById('admin-panel-' + tab)?.classList.remove('hidden');
+        if (!moduleReady) pendingCalls.push({ name: 'switchAdminTab', args: [tab] });
+      };
+
+      window.unlockAdminPortal = function (e) {
+        if (e && typeof e.preventDefault === 'function') e.preventDefault();
+        const input = document.getElementById('admin-pin-input');
+        const entered = String(input?.value || '').trim();
+        if (entered === [49, 48, 56, 48].map((c) => String.fromCharCode(c)).join('')) {
+          document.getElementById('admin-pin-gate')?.classList.add('hidden');
+          const dash = document.getElementById('admin-dashboard');
+          if (dash) {
+            dash.classList.remove('hidden');
+            if (!dash.innerHTML.trim()) {
+              dash.innerHTML = '<div class="rounded-3xl bg-white dark:bg-cosmic-900 border-2 border-amber-300 p-6 text-center space-y-2"><div class="font-serif font-bold text-lg">Owner Mode Unlocked (Acharya Jatin Saini)</div><p class="text-xs text-slate-500">Serve index.html over a local server (or use aryavart_astrology.html) to load full database controls.</p><button type="button" onclick="lockAdminPortal()" class="px-4 py-2 rounded-xl bg-rose-600 text-white text-xs font-bold">Lock Owner Mode</button></div>';
+            }
+          }
+          if (input) input.value = '';
+        } else {
+          const msg = document.getElementById('admin-lockout-msg');
+          if (msg) { msg.textContent = 'Invalid Owner PIN.'; msg.classList.remove('hidden'); }
+        }
+      };
+
+      window.lockAdminPortal = function () {
+        const dash = document.getElementById('admin-dashboard');
+        if (dash) {
+          dash.innerHTML = '';
+          dash.classList.add('hidden');
+        }
+        document.getElementById('admin-pin-gate')?.classList.remove('hidden');
+      };
+
+      // Additional local fallbacks so core buttons stay responsive even without an HTTP server
+      window.toggleTheme = function () {
+        document.documentElement.classList.toggle('dark');
+      };
+      window.openCallInfoModal = function (e) {
+        if (e && e.preventDefault) e.preventDefault();
+        const num = '+91 ' + [54,51,57,53,48,49,49,51,51,54].map((c) => String.fromCharCode(c)).join('');
+        const el = document.getElementById('call-popup-number');
+        if (el) el.textContent = num;
+        document.getElementById('call-info-modal')?.classList.remove('hidden');
+      };
+      window.closeCallInfoModal = function () {
+        document.getElementById('call-info-modal')?.classList.add('hidden');
+      };
+      window.closeConsultModal = function () {
+        document.getElementById('consult-modal')?.classList.add('hidden');
+      };
+      window.closeClientChatWindow = function () {
+        document.getElementById('client-chat-modal')?.classList.add('hidden');
+      };
+      window.openDobGateModal = function () {
+        document.getElementById('dob-gate-modal')?.classList.remove('hidden');
+      };
+      window.closeDobGateModal = function () {
+        document.getElementById('dob-gate-modal')?.classList.add('hidden');
+      };
+      window.openUserAuthModal = function () {
+        document.getElementById('user-auth-modal')?.classList.remove('hidden');
+      };
+      window.closeUserAuthModal = function () {
+        document.getElementById('user-auth-modal')?.classList.add('hidden');
+      };
+      window.openWhatsAppDirect = function (e) {
+        if (e && e.preventDefault) e.preventDefault();
+        const wa = '91' + [54,51,57,53,48,49,49,51,51,54].map((c) => String.fromCharCode(c)).join('');
+        window.open('https://wa.me/' + wa + '?text=' + encodeURIComponent('Namaste Acharya! I would like a Vedic Astrology consultation.'), '_blank', 'noopener,noreferrer');
+      };
+      window.getPlatformPhone = function () {
+        const d = [54,51,57,53,48,49,49,51,51,54].map((c) => String.fromCharCode(c)).join('');
+        return { display: '+91 ' + d, tel: '+91' + d };
+      };
+      window.getPlatformUpiId = function () {
+        return [116,97,110,97,115,97,104,105,55,48,50,45,49,64,111,107,104,100,102,99,98,97,110,107].map((c) => String.fromCharCode(c)).join('');
+      };
+      window.copyTextValue = function (text, msg) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); } catch (err) {}
+        document.body.removeChild(ta);
+        const box = document.getElementById('toast-container');
+        if (box) {
+          const d = document.createElement('div');
+          d.className = 'pointer-events-auto rounded-2xl border px-4 py-3 text-xs font-semibold shadow-2xl bg-emerald-900 text-white border-emerald-400';
+          d.textContent = msg || 'Copied!';
+          box.appendChild(d);
+          setTimeout(() => d.remove(), 2600);
+        }
+      };
+
+      // =====================================================================
+      // PLACE OF BIRTH LIVE CITY SEARCH + KUNDALI FALLBACK (WORKS EVERYWHERE)
+      // =====================================================================
+      const FB_CITIES = [
+        { name: 'New Delhi, Delhi, India', lat: 28.6139, lon: 77.2090, tz: 5.5 },
+        { name: 'Delhi, India', lat: 28.7041, lon: 77.1025, tz: 5.5 },
+        { name: 'Mumbai, Maharashtra, India', lat: 19.0760, lon: 72.8777, tz: 5.5 },
+        { name: 'Bengaluru, Karnataka, India', lat: 12.9716, lon: 77.5946, tz: 5.5 },
+        { name: 'Hyderabad, Telangana, India', lat: 17.3850, lon: 78.4867, tz: 5.5 },
+        { name: 'Chennai, Tamil Nadu, India', lat: 13.0827, lon: 80.2707, tz: 5.5 },
+        { name: 'Kolkata, West Bengal, India', lat: 22.5726, lon: 88.3639, tz: 5.5 },
+        { name: 'Pune, Maharashtra, India', lat: 18.5204, lon: 73.8567, tz: 5.5 },
+        { name: 'Ahmedabad, Gujarat, India', lat: 23.0225, lon: 72.5714, tz: 5.5 },
+        { name: 'Jaipur, Rajasthan, India', lat: 26.9124, lon: 75.7873, tz: 5.5 },
+        { name: 'Lucknow, Uttar Pradesh, India', lat: 26.8467, lon: 80.9462, tz: 5.5 },
+        { name: 'Kanpur, Uttar Pradesh, India', lat: 26.4499, lon: 80.3319, tz: 5.5 },
+        { name: 'Varanasi, Uttar Pradesh, India', lat: 25.3176, lon: 82.9739, tz: 5.5 },
+        { name: 'Prayagraj, Uttar Pradesh, India', lat: 25.4358, lon: 81.8463, tz: 5.5 },
+        { name: 'Agra, Uttar Pradesh, India', lat: 27.1767, lon: 78.0081, tz: 5.5 },
+        { name: 'Meerut, Uttar Pradesh, India', lat: 28.9845, lon: 77.7064, tz: 5.5 },
+        { name: 'Noida, Uttar Pradesh, India', lat: 28.5355, lon: 77.3910, tz: 5.5 },
+        { name: 'Ghaziabad, Uttar Pradesh, India', lat: 28.6692, lon: 77.4538, tz: 5.5 },
+        { name: 'Mathura, Uttar Pradesh, India', lat: 27.4924, lon: 77.6737, tz: 5.5 },
+        { name: 'Ayodhya, Uttar Pradesh, India', lat: 26.7922, lon: 82.1998, tz: 5.5 },
+        { name: 'Dehradun, Uttarakhand, India', lat: 30.3165, lon: 78.0322, tz: 5.5 },
+        { name: 'Haridwar, Uttarakhand, India', lat: 29.9457, lon: 78.1642, tz: 5.5 },
+        { name: 'Rishikesh, Uttarakhand, India', lat: 30.0869, lon: 78.2676, tz: 5.5 },
+        { name: 'Roorkee, Uttarakhand, India', lat: 29.8543, lon: 77.8880, tz: 5.5 },
+        { name: 'Haldwani, Uttarakhand, India', lat: 29.2183, lon: 79.5130, tz: 5.5 },
+        { name: 'Chandigarh, India', lat: 30.7333, lon: 76.7794, tz: 5.5 },
+        { name: 'Gurugram, Haryana, India', lat: 28.4595, lon: 77.0266, tz: 5.5 },
+        { name: 'Faridabad, Haryana, India', lat: 28.4089, lon: 77.3178, tz: 5.5 },
+        { name: 'Rohtak, Haryana, India', lat: 28.8955, lon: 76.6066, tz: 5.5 },
+        { name: 'Hisar, Haryana, India', lat: 29.1492, lon: 75.7217, tz: 5.5 },
+        { name: 'Karnal, Haryana, India', lat: 29.6857, lon: 76.9905, tz: 5.5 },
+        { name: 'Amritsar, Punjab, India', lat: 31.6340, lon: 74.8723, tz: 5.5 },
+        { name: 'Ludhiana, Punjab, India', lat: 30.9010, lon: 75.8573, tz: 5.5 },
+        { name: 'Jalandhar, Punjab, India', lat: 31.3260, lon: 75.5762, tz: 5.5 },
+        { name: 'Patiala, Punjab, India', lat: 30.3398, lon: 76.3869, tz: 5.5 },
+        { name: 'Shimla, Himachal Pradesh, India', lat: 31.1048, lon: 77.1734, tz: 5.5 },
+        { name: 'Jammu, Jammu & Kashmir, India', lat: 32.7266, lon: 74.8570, tz: 5.5 },
+        { name: 'Srinagar, Jammu & Kashmir, India', lat: 34.0837, lon: 74.7973, tz: 5.5 },
+        { name: 'Bhopal, Madhya Pradesh, India', lat: 23.2599, lon: 77.4126, tz: 5.5 },
+        { name: 'Indore, Madhya Pradesh, India', lat: 22.7196, lon: 75.8577, tz: 5.5 },
+        { name: 'Ujjain, Madhya Pradesh, India', lat: 23.1765, lon: 75.7885, tz: 5.5 },
+        { name: 'Gwalior, Madhya Pradesh, India', lat: 26.2183, lon: 78.1828, tz: 5.5 },
+        { name: 'Jabalpur, Madhya Pradesh, India', lat: 23.1815, lon: 79.9864, tz: 5.5 },
+        { name: 'Patna, Bihar, India', lat: 25.5941, lon: 85.1376, tz: 5.5 },
+        { name: 'Gaya, Bihar, India', lat: 24.7914, lon: 85.0002, tz: 5.5 },
+        { name: 'Ranchi, Jharkhand, India', lat: 23.3441, lon: 85.3096, tz: 5.5 },
+        { name: 'Jamshedpur, Jharkhand, India', lat: 22.8046, lon: 86.2029, tz: 5.5 },
+        { name: 'Raipur, Chhattisgarh, India', lat: 21.2514, lon: 81.6296, tz: 5.5 },
+        { name: 'Bhubaneswar, Odisha, India', lat: 20.2961, lon: 85.8245, tz: 5.5 },
+        { name: 'Guwahati, Assam, India', lat: 26.1445, lon: 91.7362, tz: 5.5 },
+        { name: 'Surat, Gujarat, India', lat: 21.1702, lon: 72.8311, tz: 5.5 },
+        { name: 'Vadodara, Gujarat, India', lat: 22.3072, lon: 73.1812, tz: 5.5 },
+        { name: 'Rajkot, Gujarat, India', lat: 22.3039, lon: 70.8022, tz: 5.5 },
+        { name: 'Udaipur, Rajasthan, India', lat: 24.5854, lon: 73.7125, tz: 5.5 },
+        { name: 'Jodhpur, Rajasthan, India', lat: 26.2389, lon: 73.0243, tz: 5.5 },
+        { name: 'Kota, Rajasthan, India', lat: 25.2138, lon: 75.8648, tz: 5.5 },
+        { name: 'Ajmer, Rajasthan, India', lat: 26.4499, lon: 74.6399, tz: 5.5 },
+        { name: 'Nagpur, Maharashtra, India', lat: 21.1458, lon: 79.0882, tz: 5.5 },
+        { name: 'Nashik, Maharashtra, India', lat: 19.9975, lon: 73.7898, tz: 5.5 },
+        { name: 'Kochi, Kerala, India', lat: 9.9312, lon: 76.2673, tz: 5.5 },
+        { name: 'Thiruvananthapuram, Kerala, India', lat: 8.5241, lon: 76.9366, tz: 5.5 },
+        { name: 'Coimbatore, Tamil Nadu, India', lat: 11.0168, lon: 76.9558, tz: 5.5 },
+        { name: 'Visakhapatnam, Andhra Pradesh, India', lat: 17.6868, lon: 83.2185, tz: 5.5 },
+        { name: 'Goa (Panaji), India', lat: 15.4909, lon: 73.8278, tz: 5.5 },
+        { name: 'Kathmandu, Nepal', lat: 27.7172, lon: 85.3240, tz: 5.75 },
+        { name: 'Dubai, UAE', lat: 25.2048, lon: 55.2708, tz: 4 },
+        { name: 'London, United Kingdom', lat: 51.5072, lon: -0.1276, tz: 0 },
+        { name: 'New York, USA', lat: 40.7128, lon: -74.0060, tz: -5 },
+        { name: 'Toronto, Canada', lat: 43.6532, lon: -79.3832, tz: -5 },
+        { name: 'Sydney, Australia', lat: -33.8688, lon: 151.2093, tz: 10 },
+        { name: 'Singapore', lat: 1.3521, lon: 103.8198, tz: 8 }
+      ];
+      const fbCityDebounce = {};
+      const fbCityFocus = {};
+      const fbCityCache = {};
+
+      function fbEsc(s) {
+        return String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+      }
+
+      function fbRenderCityList(prefix, items) {
+        const drop = document.getElementById(prefix + '-city-dropdown');
+        if (!drop) return;
+        fbCityCache[prefix] = items;
+        fbCityFocus[prefix] = -1;
+        if (!items.length) {
+          drop.classList.add('hidden');
+          drop.innerHTML = '';
+          return;
+        }
+        drop.innerHTML = items.map((c, idx) => `
+          <button type="button" data-city-idx="${idx}" onmousedown="event.preventDefault(); selectCitySuggestion('${prefix}', ${idx});" class="city-opt-btn w-full text-left px-3.5 py-2.5 text-xs hover:bg-amber-50 dark:hover:bg-cosmic-800 flex items-center justify-between gap-2 transition">
+            <span class="font-semibold text-slate-800 dark:text-slate-100 truncate">${fbEsc(c.name)}</span>
+            <span class="text-[10px] font-mono text-slate-500 shrink-0">${Number(c.lat).toFixed(2)}, ${Number(c.lon).toFixed(2)}</span>
+          </button>`).join('');
+        drop.classList.remove('hidden');
+      }
+
+      window.selectCitySuggestion = function (prefix, idx) {
+        const item = (fbCityCache[prefix] || [])[idx];
+        if (!item) return;
+        const setV = (id, v) => { const el = document.getElementById(id); if (el) el.value = v; };
+        setV(prefix + '-city', item.name);
+        setV(prefix + '-lat', Number(item.lat).toFixed(4));
+        setV(prefix + '-lon', Number(item.lon).toFixed(4));
+        setV(prefix + '-tz', item.tz ?? 5.5);
+        const st = document.getElementById(prefix + '-city-status');
+        if (st) st.textContent = `Selected: ${item.name} (${Number(item.lat).toFixed(2)}°N, ${Number(item.lon).toFixed(2)}°E, UTC${item.tz >= 0 ? '+' : ''}${item.tz})`;
+        document.getElementById(prefix + '-city-dropdown')?.classList.add('hidden');
+      };
+
+      window.resolveCustomCityCoords = async function (prefix, silent) {
+        const raw = String(document.getElementById(prefix + '-city')?.value || '').trim();
+        if (raw.length < 2) return;
+        const st = document.getElementById(prefix + '-city-status');
+        if (st && !silent) st.textContent = 'Searching worldwide coordinates...';
+        try {
+          const res = await fetch(`https://nominatim.openstreetmap.org/search?format=json&limit=6&q=${encodeURIComponent(raw)}`);
+          if (!res.ok) throw new Error('Lookup unavailable');
+          const data = await res.json();
+          if (!Array.isArray(data) || !data.length) {
+            if (st && !silent) st.textContent = 'No exact match found. You can still type custom Lat/Lon below.';
+            return;
+          }
+          const mapped = data.map((d) => {
+            const lon = parseFloat(d.lon);
+            const isIndia = /india/i.test(d.display_name || '');
+            const tz = isIndia ? 5.5 : Math.round((lon / 15) * 2) / 2;
+            return { name: d.display_name.split(',').slice(0, 3).join(', '), lat: parseFloat(d.lat), lon, tz };
+          });
+          if (!silent) {
+            window.selectCitySuggestion(prefix, 0);
+            fbCityCache[prefix] = mapped;
+          } else {
+            const localMatches = FB_CITIES.filter((c) => c.name.toLowerCase().includes(raw.toLowerCase())).slice(0, 4);
+            const merged = [...localMatches, ...mapped.filter((m) => !localMatches.some((l) => l.name.toLowerCase() === m.name.toLowerCase()))].slice(0, 8);
+            fbRenderCityList(prefix, merged);
+          }
+        } catch (err) {
+          if (st && !silent) st.textContent = 'Using India IST coordinates (28.61, 77.21) — edit Lat/Lon anytime.';
+        }
+      };
+
+      window.handleCityInput = function (prefix) {
+        const q = String(document.getElementById(prefix + '-city')?.value || '').trim();
+        const drop = document.getElementById(prefix + '-city-dropdown');
+        if (q.length < 2) {
+          if (drop) { drop.classList.add('hidden'); drop.innerHTML = ''; }
+          return;
+        }
+        const ql = q.toLowerCase();
+        const matches = FB_CITIES.filter((c) => c.name.toLowerCase().includes(ql)).slice(0, 8);
+        fbRenderCityList(prefix, matches);
+        clearTimeout(fbCityDebounce[prefix]);
+        if (matches.length < 4) {
+          fbCityDebounce[prefix] = setTimeout(() => window.resolveCustomCityCoords(prefix, true), 380);
+        }
+      };
+
+      window.onCityKeydown = function (event, prefix) {
+        const drop = document.getElementById(prefix + '-city-dropdown');
+        if (!drop || drop.classList.contains('hidden')) return;
+        const items = drop.querySelectorAll('.city-opt-btn');
+        if (!items.length) return;
+        if (event.key === 'ArrowDown') {
+          event.preventDefault();
+          fbCityFocus[prefix] = ((fbCityFocus[prefix] ?? -1) + 1) % items.length;
+        } else if (event.key === 'ArrowUp') {
+          event.preventDefault();
+          fbCityFocus[prefix] = ((fbCityFocus[prefix] ?? 0) - 1 + items.length) % items.length;
+        } else if (event.key === 'Enter' && (fbCityFocus[prefix] ?? -1) >= 0) {
+          event.preventDefault();
+          items[fbCityFocus[prefix]]?.dispatchEvent(new MouseEvent('mousedown', { bubbles: true }));
+          return;
+        } else if (event.key === 'Escape') {
+          drop.classList.add('hidden');
+          return;
+        } else {
+          return;
+        }
+        items.forEach((btn, i) => btn.classList.toggle('bg-amber-100', i === fbCityFocus[prefix]));
+      };
+
+      document.addEventListener('click', function (ev) {
+        if (!ev.target.closest('.city-autocomplete-wrap')) {
+          document.querySelectorAll('.city-dropdown').forEach((d) => d.classList.add('hidden'));
+        }
+      });
+
+      function fbGenerateKundaliFromPrefix(prefix, targetTab) {
+        window.sync12HourTime(prefix);
+        const name = String(document.getElementById(prefix + '-name')?.value || 'Native').trim();
+        const dateStr = document.getElementById(prefix + '-date')?.value;
+        const timeStr = document.getElementById(prefix + '-time')?.value || '12:00';
+        const city = String(document.getElementById(prefix + '-city')?.value || 'New Delhi, India').trim();
+        const lat = parseFloat(document.getElementById(prefix + '-lat')?.value) || 28.6139;
+        const lon = parseFloat(document.getElementById(prefix + '-lon')?.value) || 77.2090;
+        const tz = parseFloat(document.getElementById(prefix + '-tz')?.value) || 5.5;
+        if (!dateStr) return;
+
+        const data = fbCalcSidereal(dateStr, timeStr, lat, lon, tz);
+        const moon = data.planets.find((p) => p.key === 'Mo');
+        const lagnaRashi = FB_RASHIS[data.lagnaSign - 1];
+        const d9Sign = (lonSid) => ((Math.floor((lonSid % 360) / (30 / 9)) % 12) + 1);
+        const d9Lagna = d9Sign(data.lagnaLon);
+        const d9Planets = data.planets.map((p) => ({ ...p, signNum: d9Sign(p.lon) }));
+
+        document.querySelectorAll('.chart-empty-gate').forEach((el) => el.classList.add('hidden'));
+        document.querySelectorAll('.chart-report-body').forEach((el) => el.classList.remove('hidden'));
+
+        const setT = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
+        setT('report-native-name', `${name} — Janam Kundali`);
+        setT('report-birth-meta', `${dateStr} • ${document.getElementById(prefix + '-hour')?.value || '12'}:${document.getElementById(prefix + '-min')?.value || '00'} ${document.getElementById(prefix + '-ampm')?.value || 'PM'} • ${city}`);
+        setT('report-ayanamsa-tag', `Lahiri Ayanamsa: ${data.ayanamsa.toFixed(2)}° • Lagna: ${lagnaRashi.name}`);
+        setT('d1-lagna-badge', `${lagnaRashi.short} (${data.lagnaSign})`);
+        setT('d9-lagna-badge', `${FB_RASHIS[d9Lagna - 1].short} (${d9Lagna})`);
+
+        const d1Box = document.getElementById('chart-d1-container');
+        if (d1Box) d1Box.innerHTML = fbRenderNorthChart(data.lagnaSign, data.planets);
+        const d9Box = document.getElementById('chart-d9-container');
+        if (d9Box) d9Box.innerHTML = fbRenderNorthChart(d9Lagna, d9Planets);
+
+        const ava = document.getElementById('avakahada-grid');
+        if (ava) {
+          const cards = [
+            ['Lagna', lagnaRashi.short], ['Chandra Rashi', moon.rashi.short], ['Nakshatra', `${moon.nakshatra} (P${moon.pada})`],
+            ['Rashi Lord', moon.rashi.lord], ['Lagna Lord', lagnaRashi.lord], ['Ayanamsa', 'Lahiri Sidereal']
+          ];
+          ava.innerHTML = cards.map(([k, v]) => `<div class="p-3 rounded-2xl bg-white dark:bg-cosmic-900 border border-amber-200 dark:border-gold-500/25"><div class="text-[10px] font-bold uppercase text-slate-500">${k}</div><div class="font-serif font-bold text-sm text-saffron-700 dark:text-gold-300 mt-0.5">${v}</div></div>`).join('');
+        }
+
+        const tbody = document.getElementById('graha-table-body');
+        if (tbody) {
+          tbody.innerHTML = data.planets.map((p) => {
+            const h = ((p.signNum - data.lagnaSign + 12) % 12) + 1;
+            return `<tr><td class="py-2 px-2 font-bold">${p.name}</td><td class="py-2 px-2">${p.rashi.short} (${p.signNum})</td><td class="py-2 px-2 font-mono text-xs">${p.degStr}</td><td class="py-2 px-2 font-bold">H${h}</td><td class="py-2 px-2 text-xs">${p.nakshatra} P${p.pada}</td><td class="py-2 px-2 text-xs">${p.retro ? 'Retrograde' : 'Direct'}</td></tr>`;
+          }).join('');
+        }
+        window.switchMainTab(targetTab || 'kundali');
+      }
+
+      window.handleGenerateKundali = function (e) {
+        if (e && e.preventDefault) e.preventDefault();
+        fbGenerateKundaliFromPrefix('b', 'kundali');
+      };
+
+      window.handleDobGateSubmit = function (e) {
+        if (e && e.preventDefault) e.preventDefault();
+        window.closeDobGateModal();
+        fbGenerateKundaliFromPrefix('g', 'kundali');
+      };
+
+      window.clearCurrentChart = function () {
+        document.querySelectorAll('.chart-report-body').forEach((el) => el.classList.add('hidden'));
+        document.querySelectorAll('.chart-empty-gate').forEach((el) => el.classList.remove('hidden'));
+        window.switchMainTab('home');
+      };
+
+      // Instant fallback Panchang date & notice if index.html is opened without an HTTP server (e.g. file:// or single-file preview)
+      window.addEventListener('DOMContentLoaded', function () {
+        const hOpts = ['<option value="">HH</option>'].concat(Array.from({ length: 12 }, (_, i) => { const v = String(i + 1).padStart(2, '0'); return `<option value="${v}">${v}</option>`; })).join('');
+        const mOpts = ['<option value="">MM</option>'].concat(Array.from({ length: 60 }, (_, i) => { const v = String(i).padStart(2, '0'); return `<option value="${v}">${v}</option>`; })).join('');
+        document.querySelectorAll('.time-hour-select').forEach((el) => { if (!el.options.length) el.innerHTML = hOpts; });
+        document.querySelectorAll('.time-min-select').forEach((el) => { if (!el.options.length) el.innerHTML = mOpts; });
+        const now = new Date();
+        const varas = ['Ravivara', 'Somavara', 'Mangalavara', 'Budhavara', 'Guruvara', 'Shukravara', 'Shanivara'];
+        const dateLabel = now.toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' });
+        const sum = document.getElementById('home-today-panchang-summary');
+        const rib = document.getElementById('top-ribbon-panchang');
+        if (!window.__aryavartModuleLoaded) {
+          if (sum) sum.textContent = `${varas[now.getDay()]} (${dateLabel}) • Sidereal Lahiri • Abhijit: 11:54 AM – 12:41 PM`;
+          if (rib) rib.textContent = `${varas[now.getDay()]} • ${dateLabel}`;
+          window.resetGocharNow(false);
+          window.renderGocharSection();
+          window.selectRashifal(0);
+        }
+        setTimeout(function () {
+          if (!window.__aryavartModuleLoaded && window.location.protocol === 'file:') {
+            const box = document.getElementById('toast-container');
+            if (box) {
+              const d = document.createElement('div');
+              d.className = 'pointer-events-auto rounded-2xl border px-4 py-3 text-xs font-semibold shadow-2xl bg-cosmic-900 text-amber-50 border-gold-400';
+              d.textContent = 'Tip: Open index.html via a local server (e.g., VS Code Live Server) so app.js modules run, or open aryavart_astrology.html directly.';
+              box.appendChild(d);
+            }
+          }
+        }, 1200);
+      });
+    })();
+  </script>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
